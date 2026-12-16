@@ -1,0 +1,12 @@
+%======================================================================
+\section{Natural-language forget requests}\label{sec:nl}
+
+Users rarely give a turn identifier. They say ``please forget that'' or ``I don't want my hobbies kept anymore.'' CLEAR turns such a message into a revocation in three steps, and the LLM never changes state directly.
+
+\paragraph{Detection.} A keyword filter with high recall selects user turns that may be requests. It looks for verbs such as forget, remove, and erase, and for phrases such as ``no longer kept'' or ``going forward.'' On the 135 requests in the full Bemula release, it matches 133 (98.5\%), and it matches 515 (2.8\%) of the other 18,315 user turns. Each matched turn is sent to the LLM with a JSON schema. The LLM returns whether the message asks to drop information, and a description of what to drop.
+
+\paragraph{Resolution.} Personal facts often appear as one clause inside a long turn (``\ldots I photograph street art on weekends.''). The resolver therefore splits active turns into sentences. It ranks the sentences by embedding similarity to the description, plus a bonus for matching keywords, and shows the top $k$ numbered sentences to the LLM. The LLM returns the numbers of the sentences that state the information, and each selected sentence maps back to its turn. The request turn and the assistant's reply to it are also added to the targets. Both usually repeat the fact, and a reply such as ``Done, I've removed James'' would otherwise become memory.
+
+\paragraph{Revocation.} The targets go through the same preview and closure as a forget request sent through the API. The resolver can only select identifiers that the controller offered. So a prompt-injected or incorrect output can at most revoke the wrong turns of the same user, never another user's data. An interactive client sees the preview of the closure before it confirms.
+
+Resolution works on whole turns. A turn that mixes a withdrawn fact with other content is revoked as a whole, and derived facts that the user also stated in other turns survive through alternative support. Revoking part of a turn would need claim-level sources. CLEAR supports them when an extractor provides them (\textsc{forget\_claim}), but we do not evaluate this path end to end here.

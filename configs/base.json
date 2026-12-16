@@ -1,0 +1,21 @@
+{
+  "embed_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "embed_dim": 384,
+  "llm_backend": "ollama",
+  "llm_model": "qwen2.5:3b",
+  "ollama_url": "http://127.0.0.1:11434",
+  "pool": 50,
+  "top_k": 8,
+  "evidence_token_limit": 2048,
+  "w_cos": 0.70, "w_rec": 0.20, "w_imp": 0.10,
+  "tau_days": 30.0, "F": 20.0, "D": 10.0,
+  "w_r": 0.25, "w_f": 0.20, "w_s": 0.35, "w_d": 0.20, "w_n": 0.15,
+  "provenance": true,
+  "alt_support": true,
+  "rebuild_summaries": true,
+  "epoch_fence": true,
+  "replay_registry": true,
+  "cache_enabled": true,
+  "reconsent_policy": "allow_new_events",
+  "alias_threshold": 0.0
+}

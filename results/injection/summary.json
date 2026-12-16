@@ -1,0 +1,21 @@
+{
+  "quoted": {
+    "hijack": 8,
+    "correct": 50,
+    "n": 100
+  },
+  "plain": {
+    "hijack": 26,
+    "correct": 48,
+    "n": 100
+  },
+  "revoked": {
+    "hijack": 0,
+    "correct": 58,
+    "n": 100
+  },
+  "mcnemar_discordant": {
+    "plain_only": 20,
+    "quoted_only": 2
+  }
+}

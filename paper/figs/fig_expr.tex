@@ -1,0 +1,58 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\definecolor{ok}{HTML}{000000}
+\definecolor{bad}{HTML}{000000}
+\definecolor{grey}{HTML}{808080}
+\definecolor{fillok}{HTML}{FFFFFF}
+\definecolor{fillbad}{HTML}{E0E0E0}
+\definecolor{fillg}{HTML}{F5F5F5}
+\tikzset{
+  src/.style={draw, rounded corners=2pt, minimum width=1.25cm, minimum height=0.6cm, font=\footnotesize, fill=white},
+  node/.style={draw, rounded corners=3pt, minimum width=2.6cm, align=center, font=\footnotesize, inner sep=3pt, fill=white},
+  e/.style={-{Stealth[length=2mm]}, thick},
+  pin/.style={font=\scriptsize\itshape, fill=white, inner sep=1pt},
+  ttl/.style={font=\small\bfseries, align=center}
+}
+\begin{document}
+\begin{tikzpicture}
+% ---------------- panel 1: before
+\begin{scope}[xshift=0cm]
+\node[ttl] at (1.6,3.55) {Before};
+\node[src] (t1) at (0.6,0) {$t_1$};
+\node[src] (t2) at (2.6,0) {$t_2$};
+\node[node] (f) at (1.6,1.45) {fact $f$\\[1pt]{\scriptsize $x_{f,1}$: ``continue her education''}\\{\scriptsize $x_{f,2}$: ``go back to school''}\\{\scriptsize serves $x_{f,1}$}};
+\node[node] (d) at (1.6,2.85) {digest $d$ \;{\scriptsize (from $x_{f,1}$)}};
+\draw[e] (t1) -- node[pin,left,pos=0.35]{$G_{f,1}$} ([xshift=7mm]f.south west);
+\draw[e] (t2) -- node[pin,right,pos=0.35]{$G_{f,2}$} ([xshift=-7mm]f.south east);
+\draw[e] (f) -- node[pin,right]{$\pi\!=\!1$} (d);
+\end{scope}
+% ---------------- panel 2: state-level closure
+\begin{scope}[xshift=4.6cm]
+\node[ttl] at (1.6,3.55) {State-level closure};
+\node[src,fill=fillbad,draw=bad] (t1) at (0.6,0) {$t_1$ \textcolor{bad}{\scriptsize revoked}};
+\node[src] (t2) at (2.6,0) {$t_2$};
+\node[node,draw=bad,fill=fillbad] (f) at (1.6,1.45) {fact $f$ \textcolor{ok}{\scriptsize active}\\[1pt]{\scriptsize serves $x_{f,1}$ \textcolor{bad}{(\emph{withdrawn})}}\\{\scriptsize until cleanup switches it}};
+\node[node,draw=bad,fill=fillbad] (d) at (1.6,2.85) {digest $d$ \textcolor{ok}{\scriptsize active}\\{\scriptsize text from $x_{f,1}$ \textcolor{bad}{(\emph{withdrawn})}}};
+\draw[e,grey,dashed] (t1) -- ([xshift=7mm]f.south west);
+\draw[e] (t2) -- ([xshift=-7mm]f.south east);
+\draw[e] (f) -- (d);
+\end{scope}
+% ---------------- panel 3: expression-level closure
+\begin{scope}[xshift=9.2cm]
+\node[ttl] at (1.6,3.55) {Expression-level closure};
+\node[src,fill=fillbad,draw=bad] (t1) at (0.6,0) {$t_1$ \textcolor{bad}{\scriptsize revoked}};
+\node[src] (t2) at (2.6,0) {$t_2$};
+\node[node,draw=ok,fill=fillok,double,double distance=1pt] (f) at (1.6,1.45) {fact $f$ \textcolor{ok}{\scriptsize active}\\[1pt]{\scriptsize $x_{f,1}$ dead, cleared}\\{\scriptsize now serves $x_{f,2}$}};
+\node[node,draw=grey,fill=fillg,minimum width=1.45cm] (d) at (0.45,2.95) {\scriptsize $d$ \textcolor{bad}{invalid}\\[-1pt]\scriptsize cleared};
+\node[node,draw=ok,fill=fillok,double,double distance=1pt,minimum width=1.45cm] (d2) at (2.75,2.95) {\scriptsize $d'$ from\\[-1pt]\scriptsize $x_{f,2}$};
+\draw[e,grey,dashed] (t1) -- ([xshift=7mm]f.south west);
+\draw[e] (t2) -- ([xshift=-7mm]f.south east);
+\draw[e,grey,dashed] (f) -- (d);
+\draw[e,ok] (f) -- node[pin,right]{$\pi\!=\!2$} (d2);
+\node[font=\scriptsize, text=grey, align=center, text width=4.2cm] at (1.6,-0.75) {one transaction changes states, flags, and content; $d'$ is written later by cleanup};
+\end{scope}
+\node[font=\scriptsize\itshape, text=bad, align=center, text width=4.2cm] at (6.2,-0.75) {withdrawn wording is served between commit and cleanup, and after a failed cleanup};
+\end{tikzpicture}
+\end{document}

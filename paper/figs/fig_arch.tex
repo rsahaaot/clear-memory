@@ -1,0 +1,50 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{lmodern}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\begin{document}
+\sffamily\small
+\begin{tikzpicture}[
+  box/.style={draw=black, rounded corners=2pt, fill=white, minimum width=38mm, minimum height=9mm,
+              align=center, font=\sffamily\footnotesize, inner sep=2pt},
+  wide/.style={box, minimum width=126mm},
+  op/.style={box, fill=black!8, minimum height=7mm, font=\sffamily\footnotesize\bfseries},
+  new/.style={box, double, double distance=1.2pt, line width=0.6pt, font=\sffamily\footnotesize\bfseries},
+  arr/.style={-{Stealth[length=2.4mm,width=1.8mm]}, line width=0.7pt, black},
+  darr/.style={-{Stealth[length=2.4mm,width=1.8mm]}, line width=0.7pt, black, densely dashed},
+  lbl/.style={font=\sffamily\scriptsize, fill=white, inner sep=1pt, align=center}]
+\def\xa{-44mm}\def\xb{0mm}\def\xc{44mm}
+% tiers
+\node[wide, fill=black!4] (client) at (0,0) {User / benchmark driver \quad$\cdot$\quad web console \quad$\cdot$\quad CLI};
+\node[wide, fill=black!4] (api) at (0,-13mm) {FastAPI service: bearer-token principal $\rightarrow$ user id (never taken from the request body)};
+\node[op] (ing) at (\xa,-27mm) {INGEST};
+\node[op] (qry) at (\xb,-27mm) {QUERY};
+\node[op] (fgt) at (\xc,-27mm) {FORGET};
+\node[box] (ext) at (\xa,-40mm) {claim extractor\\(grounded spans) / client claims};
+\node[box] (eg)  at (\xb,-40mm) {read committed epoch\\(snapshot)};
+\node[box] (res) at (\xc,-40mm) {detector + resolver\\epoch-bound confirmation};
+\node[new] (ver) at (\xa,-54mm) {per-group expressions\\pinned parent expressions};
+\node[new] (ret) at (\xb,-54mm) {cosine pool $\rightarrow$ SQL recheck\\(served expression alive)};
+\node[new] (prov) at (\xc,-54mm) {atomic expression-level\\closure (counters)};
+\node[wide, minimum height=10mm, line width=0.9pt] (sql) at (0,-69mm) {\textbf{SQL database} (SQLite, WAL, secure\_delete)\\nodes $\cdot$ DNF supports with pins $\cdot$ expressions $\cdot$ event registry $\cdot$ revocation rules $\cdot$ epochs $\cdot$ jobs $\cdot$ audit};
+\node[box] (pw)  at (\xa,-88mm) {cleanup worker: rebuild digests\\in level order, purge, verify};
+\node[box] (pa)  at (\xb,-88mm) {prompt assembler\\(records as quoted data)};
+\node[box, minimum width=60mm] (llm) at (\xb,-102mm) {frozen LLM (Qwen2.5-3B via Ollama)\\generates into a private buffer};
+\node[new, minimum width=60mm] (fence) at (\xb,-116mm) {epoch check: read epoch and evidence\\states again under the per-user lock};
+\node[box, minimum width=60mm, fill=black!4] (pub) at (\xb,-129mm) {return answer, or retry once / HTTP 409};
+\node[box, minimum width=30mm] (jr) at (\xc,-90mm) {append-only journal\\(opaque ids, replayed\\on start-up)};
+% flows
+\draw[arr] (client) -- (api);
+\foreach \n in {ing,qry,fgt}{\draw[arr] (api.south -| \n) -- (\n.north);}
+\draw[arr] (ing) -- (ext); \draw[arr] (ext) -- (ver); \draw[arr] (ver) -- (ver |- sql.north);
+\draw[arr] (qry) -- (eg);  \draw[arr] (eg) -- (ret);  \draw[{Stealth[length=2.4mm,width=1.8mm]}-{Stealth[length=2.4mm,width=1.8mm]}, line width=0.7pt] (ret) -- (ret |- sql.north);
+\draw[arr] (fgt) -- (res); \draw[arr] (res) -- (prov); \draw[arr] (prov) -- (prov |- sql.north);
+\draw[arr] (sql.south -| pa) -- node[lbl, right=1pt] {checked evidence} (pa);
+\draw[arr] (sql.south -| pw) -- (pw);
+\draw[darr] (sql.south -| jr) -- node[lbl, right=1pt] {flushed before\\each commit} (jr);
+\draw[arr] (pa) -- (llm); \draw[arr] (llm) -- (fence); \draw[arr] (fence) -- (pub);
+\draw[darr] (sql.west) -- ++(-6mm,0) |- node[lbl, pos=0.3, left=1pt] {epoch $+1$\\in the revocation\\transaction} (fence.west);
+% legend
+\node[new, minimum width=8mm, minimum height=4mm, font=\sffamily\scriptsize] (lg) at (40mm,-116mm) {};
+\node[right=1mm of lg, font=\sffamily\scriptsize, align=left] {component introduced\\in this paper};
+\end{tikzpicture}
+\end{document}

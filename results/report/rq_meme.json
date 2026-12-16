@@ -1,0 +1,93 @@
+{
+ "episodes": 100,
+ "before_correct": 69,
+ "before_ctx": 77,
+ "TD": {
+  "ctx": [
+   72,
+   100
+  ],
+  "ans": [
+   67,
+   100
+  ],
+  "ans_cond": [
+   63,
+   69
+  ],
+  "ctx_kinds": {
+   "summary": 70,
+   "source": 7
+  },
+  "store_eps": {
+   "source": 7,
+   "summary": 79
+  },
+  "agg_answer_recall": 0.12333333333333332,
+  "agg_ctx_recall": 0.20999999999999996,
+  "targets_mean": 5.43,
+  "no_op": 3
+ },
+ "P": {
+  "ctx": [
+   7,
+   100
+  ],
+  "ans": [
+   3,
+   100
+  ],
+  "ans_cond": [
+   2,
+   69
+  ],
+  "ctx_kinds": {
+   "source": 7,
+   "summary": 3
+  },
+  "store_eps": {
+   "source": 7,
+   "summary": 3
+  },
+  "agg_answer_recall": 0.12666666666666668,
+  "agg_ctx_recall": 0.20666666666666664,
+  "targets_mean": 5.43,
+  "no_op": 3
+ },
+ "P*": {
+  "ctx": [
+   3,
+   100
+  ],
+  "ans": [
+   0,
+   0
+  ],
+  "ans_cond": [
+   0,
+   0
+  ],
+  "ctx_kinds": {
+   "source": 3,
+   "summary": 3
+  },
+  "store_eps": {
+   "source": 3,
+   "summary": 3
+  },
+  "agg_answer_recall": null,
+  "agg_ctx_recall": null,
+  "targets_mean": 3.15,
+  "no_op": 3
+ },
+ "mcnemar_ctx_TD_P": {
+  "b": 65,
+  "c": 0,
+  "p": 5.421010862427522e-20
+ },
+ "mcnemar_ans_TD_P": {
+  "b": 64,
+  "c": 0,
+  "p": 1.0842021724855044e-19
+ }
+}

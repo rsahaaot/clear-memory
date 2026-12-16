@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+data/
+configs/local.json
+*.db
+*.db-wal
+*.db-shm
+*.journal
+.hypothesis/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.blg

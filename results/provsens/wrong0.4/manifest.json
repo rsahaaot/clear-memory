@@ -1,0 +1,37 @@
+{
+  "time_utc": "2026-12-15T23:33:37Z",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1782-x86_64-with-glibc2.39",
+  "numpy": "2.5.3",
+  "sentence_transformers": "6.3.0",
+  "git": null,
+  "experiment": "E1 revocation",
+  "seed": 11,
+  "digests": true,
+  "pending": false,
+  "prov_map": "runs/provenance/wrong0.4.json",
+  "alias": 0.85,
+  "top_k": 8,
+  "variants": {
+    "P": {}
+  },
+  "turn_events_per_conv": 10,
+  "retained_per_event": 20,
+  "test_convs": [
+    "conv-41",
+    "conv-42",
+    "conv-43",
+    "conv-44",
+    "conv-47",
+    "conv-48",
+    "conv-49",
+    "conv-50"
+  ],
+  "dev_convs": [
+    "conv-26",
+    "conv-30"
+  ],
+  "locomo_sha256": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4",
+  "embed_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "runtime_s": 203.22508096694946
+}

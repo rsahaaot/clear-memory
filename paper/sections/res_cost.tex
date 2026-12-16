@@ -1,0 +1,45 @@
+\subsection{RQ8: Cost and scale}\label{sec:rq-cost}
+
+\begin{table}[t]
+\fitboxset{%
+\input{tables/tab_closure}
+}
+\centering
+\caption{Counter-based closure compared with re-evaluation closure on layered provenance graphs with about 20,000 sources (20,000 to 40,000 nodes) whose texts are LongMemEval-S turns. Depth: number of derived levels; fan-in: members per group; alt.\ density $a$: each derived node has $1+\mathrm{Poisson}(a)$ groups. Revocations of 1, 5, and 25 random sources, 6 repetitions each, run in a transaction that is rolled back; values are medians over the 18 revocations. Both closures returned the same changes in every case.}
+\label{tab:closure}
+\fitboxuse
+\end{table}
+
+\begin{table}[t]
+\fitboxset{%
+\input{tables/tab_e2e}
+}
+\centering
+\caption{End-to-end revocation of 5 random sources through \texttt{ClearMemory.revoke} (closure, rules, jobs, audit, journal flush, commit, then cleanup) on graphs with depth 3, fan-in 4, and $a=0.5$, with 384-dimensional embeddings on every node and expression; 30 revocations per row. Bytes per node come from SQLite's \texttt{dbstat}.}
+\label{tab:e2e}
+\fitboxuse
+\end{table}
+
+\begin{table}[t]
+\fitboxset{%
+\input{tables/tab_load}
+}
+\centering
+\caption{Mixed load through the HTTP API (in-process ASGI client, 20~s per row): 70\% retrieval queries without generation, 20\% writes, and 10\% forgets with preview and confirmation. Responses with code 409 (stale sequence numbers or confirmation tokens when several clients act for the same user) count as completed requests. Invariants were checked for every tenant afterward.}
+\label{tab:load}
+\fitboxuse
+\end{table}
+
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figs/fig_scale.pdf}
+  \caption{(a) Closure time versus memberships read, for the counter-based and the re-evaluation closure on 27 graph shapes. The counter-based closure grows almost linearly and is 10 to 100 times faster. (b) Median and 95th-percentile commit time of an end-to-end revocation from 100,000 to 1,000,000 nodes.}
+  \label{fig:scale}
+\end{figure}
+
+\paragraph{Closure algorithms.} Over 27 graph shapes (\cref{tab:closure} and \cref{fig:scale}a), the counter-based closure was 23 to 152 times faster (median 51 times) than re-evaluating all groups of a child each time one of its parents changed. Both returned the same result in all 486 revocations. The gap grows with fan-in and with the number of alternative groups, as the $r_c s_c$ term predicts. At depth 6, fan-in 8, and $a=1.5$, a median revocation changed 594 nodes. It took 0.56~s with counters and 35~s with re-evaluation, which read 3.6 times as many memberships. The time of the counter-based closure grew almost linearly with the number of memberships it read (log--log slope 0.84).
+
+\paragraph{End to end.} With 1 to 16 tenants and 100,000 to 1,000,000 nodes, a revocation committed in 10--17~ms at the median and 14--23~ms at the 95th percentile (\cref{tab:e2e} and \cref{fig:scale}b). The cost depends on the size of the closure, not on the size of the store. Cleanup took about one second, mostly for the write-ahead-log checkpoint with \texttt{secure\_delete} on a file of several gigabytes. The main cost of expression-level provenance is storage. Support rows and per-group expressions, each with its own 1,536-byte embedding, used about 1.7~kB per node, close to the 2.1~kB of the nodes themselves. Revocation metadata (rules, jobs, operations, and the event registry) used less than 3 bytes per node. Storing one embedding per node instead of one per expression, and computing a new embedding when the expression changes, would cut the provenance storage roughly in half, but switching expressions would take longer.
+
+\paragraph{Concurrent load.} One service process on two cores handled 50--62 operations per second with 1 to 32 concurrent clients and 1 to 64 tenants (\cref{tab:load}). Latency grew with the number of clients, because embedding each query is limited by the CPU and requests wait in a queue. No invariant violation was found afterward in any tenant.

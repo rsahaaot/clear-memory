@@ -1,0 +1,117 @@
+[
+  {
+    "N_sources": 53334,
+    "tenants": 1,
+    "nodes": 100000,
+    "supports": 279924,
+    "build_s": 5.389780044555664,
+    "commit_ms_p50": 13.285176995850634,
+    "commit_ms_p95": 19.21335965271282,
+    "cleanup_ms_p50": 1092.994460999762,
+    "cleanup_ms_p95": 2005.7307057508285,
+    "closure_p50": 48.5,
+    "db_bytes": 396337152,
+    "bytes_per_node": 3963.37152,
+    "breakdown_bytes_per_node": {
+      "nodes(payload+vectors+state)": 2122.5472,
+      "node indexes": 77.86496,
+      "provenance (supports+expressions)": 1759.72352,
+      "revocation (rules+jobs+ops+events)": 2.8672
+    },
+    "journal_bytes": 5607,
+    "maxrss_mb": 1024.0546875,
+    "rss_before_open_mb": 114.13671875
+  },
+  {
+    "N_sources": 53334,
+    "tenants": 16,
+    "nodes": 99968,
+    "supports": 279679,
+    "build_s": 5.709353446960449,
+    "commit_ms_p50": 10.083156499604229,
+    "commit_ms_p95": 14.059706151238059,
+    "cleanup_ms_p50": 913.0362975010939,
+    "cleanup_ms_p95": 1680.697660400982,
+    "closure_p50": 44.5,
+    "db_bytes": 394928128,
+    "bytes_per_node": 3950.5454545454545,
+    "breakdown_bytes_per_node": {
+      "nodes(payload+vectors+state)": 2120.153649167734,
+      "node indexes": 78.09475032010243,
+      "provenance (supports+expressions)": 1749.2650448143406,
+      "revocation (rules+jobs+ops+events)": 2.6632522407170294
+    },
+    "journal_bytes": 5476,
+    "maxrss_mb": 1029.375,
+    "rss_before_open_mb": 1028.8203125
+  },
+  {
+    "N_sources": 160000,
+    "tenants": 1,
+    "nodes": 300000,
+    "supports": 841413,
+    "build_s": 17.400953769683838,
+    "commit_ms_p50": 13.023007999436231,
+    "commit_ms_p95": 20.359556299445103,
+    "cleanup_ms_p50": 961.0136509982112,
+    "cleanup_ms_p95": 1811.6194578040447,
+    "closure_p50": 41.0,
+    "db_bytes": 1170411520,
+    "bytes_per_node": 3901.3717333333334,
+    "breakdown_bytes_per_node": {
+      "nodes(payload+vectors+state)": 2090.47552,
+      "node indexes": 77.59189333333333,
+      "provenance (supports+expressions)": 1732.28032,
+      "revocation (rules+jobs+ops+events)": 0.90112
+    },
+    "journal_bytes": 5695,
+    "maxrss_mb": 1142.25,
+    "rss_before_open_mb": 1142.25
+  },
+  {
+    "N_sources": 160000,
+    "tenants": 16,
+    "nodes": 300000,
+    "supports": 841348,
+    "build_s": 16.52132558822632,
+    "commit_ms_p50": 11.147067500132835,
+    "commit_ms_p95": 16.706459802662717,
+    "cleanup_ms_p50": 786.0963369967067,
+    "cleanup_ms_p95": 1375.0327530997308,
+    "closure_p50": 38.5,
+    "db_bytes": 1167384576,
+    "bytes_per_node": 3891.28192,
+    "breakdown_bytes_per_node": {
+      "nodes(payload+vectors+state)": 2089.5744,
+      "node indexes": 77.49632,
+      "provenance (supports+expressions)": 1723.2008533333333,
+      "revocation (rules+jobs+ops+events)": 0.8874666666666666
+    },
+    "journal_bytes": 5510,
+    "maxrss_mb": 1142.25,
+    "rss_before_open_mb": 1142.25
+  },
+  {
+    "N_sources": 533334,
+    "tenants": 1,
+    "nodes": 1000000,
+    "supports": 2801427,
+    "build_s": 56.90296936035156,
+    "commit_ms_p50": 16.647087501041824,
+    "commit_ms_p95": 22.936572551043348,
+    "cleanup_ms_p50": 1329.5431679980538,
+    "cleanup_ms_p95": 1976.5468333524034,
+    "closure_p50": 47.5,
+    "db_bytes": 3889094656,
+    "bytes_per_node": 3889.094656,
+    "breakdown_bytes_per_node": {
+      "nodes(payload+vectors+state)": 2081.796096,
+      "node indexes": 77.541376,
+      "provenance (supports+expressions)": 1729.4336,
+      "revocation (rules+jobs+ops+events)": 0.28672
+    },
+    "journal_bytes": 5758,
+    "maxrss_mb": 1462.9609375,
+    "rss_before_open_mb": 1462.9609375
+  }
+]

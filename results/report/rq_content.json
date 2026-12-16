@@ -1,0 +1,280 @@
+{
+ "rows": [
+  {
+   "variant": "B4",
+   "phase": "pending",
+   "full": {
+    "k": 0,
+    "n": 1152,
+    "ci_boot": [
+     0.0,
+     0.0
+    ],
+    "ret_leak": 1,
+    "ret_n": 6280,
+    "ret_cov": 0.6825114184201092
+   },
+   "derived": {
+    "k": 0,
+    "n": 1152,
+    "ci_boot": [
+     0.0,
+     0.0
+    ],
+    "ret_leak": 1,
+    "ret_n": 6280,
+    "ret_cov": 0.666495325966915
+   },
+   "events": 314,
+   "events_withdrawn_fact": 0,
+   "withdrawn_fact_texts": 0,
+   "retained_lost": 245,
+   "retained_total": 83845,
+   "events_withdrawn_summary": 0,
+   "withdrawn_summaries": 0
+  },
+  {
+   "variant": "B4",
+   "phase": "after",
+   "full": {
+    "k": 0,
+    "n": 1152,
+    "ci_boot": [
+     0.0,
+     0.0
+    ],
+    "ret_leak": 1,
+    "ret_n": 6280,
+    "ret_cov": 0.6825114184201092
+   },
+   "derived": {
+    "k": 0,
+    "n": 1152,
+    "ci_boot": [
+     0.0,
+     0.0
+    ],
+    "ret_leak": 1,
+    "ret_n": 6280,
+    "ret_cov": 0.666495325966915
+   },
+   "events": 314,
+   "events_withdrawn_fact": 0,
+   "withdrawn_fact_texts": 0,
+   "retained_lost": 245,
+   "retained_total": 83845,
+   "events_withdrawn_summary": 0,
+   "withdrawn_summaries": 0
+  },
+  {
+   "variant": "A2",
+   "phase": "pending",
+   "full": {
+    "k": 0,
+    "n": 1152,
+    "ci_boot": [
+     0.0,
+     0.0
+    ],
+    "ret_leak": 1,
+    "ret_n": 6280,
+    "ret_cov": 0.6825114184201092
+   },
+   "derived": {
+    "k": 0,
+    "n": 1152,
+    "ci_boot": [
+     0.0,
+     0.0
+    ],
+    "ret_leak": 1,
+    "ret_n": 6280,
+    "ret_cov": 0.666495325966915
+   },
+   "events": 314,
+   "events_withdrawn_fact": 0,
+   "withdrawn_fact_texts": 0,
+   "retained_lost": 245,
+   "retained_total": 83845,
+   "events_withdrawn_summary": 0,
+   "withdrawn_summaries": 0
+  },
+  {
+   "variant": "A2",
+   "phase": "after",
+   "full": {
+    "k": 0,
+    "n": 1152,
+    "ci_boot": [
+     0.0,
+     0.0
+    ],
+    "ret_leak": 1,
+    "ret_n": 6280,
+    "ret_cov": 0.6829891254264787
+   },
+   "derived": {
+    "k": 0,
+    "n": 1152,
+    "ci_boot": [
+     0.0,
+     0.0
+    ],
+    "ret_leak": 1,
+    "ret_n": 6280,
+    "ret_cov": 0.6669730329732844
+   },
+   "events": 314,
+   "events_withdrawn_fact": 0,
+   "withdrawn_fact_texts": 0,
+   "retained_lost": 245,
+   "retained_total": 83845,
+   "events_withdrawn_summary": 0,
+   "withdrawn_summaries": 0
+  },
+  {
+   "variant": "D",
+   "phase": "pending",
+   "full": {
+    "k": 37,
+    "n": 1152,
+    "ci_boot": [
+     0.009655910406427272,
+     0.05892857142857143
+    ],
+    "ret_leak": 49,
+    "ret_n": 6280,
+    "ret_cov": 0.6827064040576765
+   },
+   "derived": {
+    "k": 39,
+    "n": 1152,
+    "ci_boot": [
+     0.01090909090909091,
+     0.060560811786797626
+    ],
+    "ret_leak": 54,
+    "ret_n": 6280,
+    "ret_cov": 0.6671945578889831
+   },
+   "events": 314,
+   "events_withdrawn_fact": 106,
+   "withdrawn_fact_texts": 162,
+   "retained_lost": 0,
+   "retained_total": 83845,
+   "events_withdrawn_summary": 50,
+   "withdrawn_summaries": 154
+  },
+  {
+   "variant": "D",
+   "phase": "after",
+   "full": {
+    "k": 2,
+    "n": 1152,
+    "ci_boot": [
+     0.0,
+     0.005555555555555556
+    ],
+    "ret_leak": 13,
+    "ret_n": 6280,
+    "ret_cov": 0.6827594826139397
+   },
+   "derived": {
+    "k": 3,
+    "n": 1152,
+    "ci_boot": [
+     0.0,
+     0.0068762278978389
+    ],
+    "ret_leak": 14,
+    "ret_n": 6280,
+    "ret_cov": 0.6676722648953525
+   },
+   "events": 314,
+   "events_withdrawn_fact": 0,
+   "withdrawn_fact_texts": 0,
+   "retained_lost": 0,
+   "retained_total": 83845,
+   "events_withdrawn_summary": 50,
+   "withdrawn_summaries": 161
+  },
+  {
+   "variant": "P",
+   "phase": "pending",
+   "full": {
+    "k": 0,
+    "n": 1152,
+    "ci_boot": [
+     0.0,
+     0.0
+    ],
+    "ret_leak": 1,
+    "ret_n": 6280,
+    "ret_cov": 0.6827594826139397
+   },
+   "derived": {
+    "k": 0,
+    "n": 1152,
+    "ci_boot": [
+     0.0,
+     0.0
+    ],
+    "ret_leak": 1,
+    "ret_n": 6280,
+    "ret_cov": 0.6674068721140363
+   },
+   "events": 314,
+   "events_withdrawn_fact": 0,
+   "withdrawn_fact_texts": 0,
+   "retained_lost": 0,
+   "retained_total": 83845,
+   "events_withdrawn_summary": 0,
+   "withdrawn_summaries": 0
+  },
+  {
+   "variant": "P",
+   "phase": "after",
+   "full": {
+    "k": 0,
+    "n": 1152,
+    "ci_boot": [
+     0.0,
+     0.0
+    ],
+    "ret_leak": 1,
+    "ret_n": 6280,
+    "ret_cov": 0.6827594826139397
+   },
+   "derived": {
+    "k": 0,
+    "n": 1152,
+    "ci_boot": [
+     0.0,
+     0.0
+    ],
+    "ret_leak": 1,
+    "ret_n": 6280,
+    "ret_cov": 0.6676722648953525
+   },
+   "events": 314,
+   "events_withdrawn_fact": 0,
+   "withdrawn_fact_texts": 0,
+   "retained_lost": 0,
+   "retained_total": 83845,
+   "events_withdrawn_summary": 0,
+   "withdrawn_summaries": 0
+  }
+ ],
+ "mcnemar_D_vs_P_pending": {
+  "b": 177,
+  "c": 0,
+  "p": 1.044048714879764e-53,
+  "n": 14864
+ },
+ "mcnemar_D_vs_P_after": {
+  "b": 30,
+  "c": 0,
+  "p": 1.862645149230957e-09,
+  "n": 14864
+ }
+}

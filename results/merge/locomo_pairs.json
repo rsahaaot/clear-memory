@@ -1,0 +1,184 @@
+[
+  {
+    "conv": "conv-41",
+    "a": "O6:John:5",
+    "b": "O23:John:3",
+    "cos": 0.9098901748657227,
+    "keep": false
+  },
+  {
+    "conv": "conv-41",
+    "a": "O8:Maria:1",
+    "b": "O27:Maria:0",
+    "cos": 0.9175612926483154,
+    "keep": false
+  },
+  {
+    "conv": "conv-41",
+    "a": "O12:Maria:0",
+    "b": "O22:Maria:0",
+    "cos": 0.9333162903785706,
+    "keep": true
+  },
+  {
+    "conv": "conv-41",
+    "a": "O23:Maria:2",
+    "b": "O23:Maria:3",
+    "cos": 0.904386043548584,
+    "keep": false
+  },
+  {
+    "conv": "conv-42",
+    "a": "O4:Joanna:1",
+    "b": "O18:Joanna:5",
+    "cos": 0.9361597299575806,
+    "keep": false
+  },
+  {
+    "conv": "conv-42",
+    "a": "O13:Joanna:5",
+    "b": "O18:Joanna:4",
+    "cos": 0.9220472574234009,
+    "keep": true
+  },
+  {
+    "conv": "conv-42",
+    "a": "O13:Joanna:5",
+    "b": "O26:Joanna:5",
+    "cos": 0.9222602844238281,
+    "keep": false
+  },
+  {
+    "conv": "conv-42",
+    "a": "O14:Joanna:1",
+    "b": "O18:Joanna:4",
+    "cos": 0.9158911108970642,
+    "keep": true
+  },
+  {
+    "conv": "conv-42",
+    "a": "O18:Joanna:4",
+    "b": "O26:Joanna:5",
+    "cos": 0.9013890027999878,
+    "keep": true
+  },
+  {
+    "conv": "conv-44",
+    "a": "O2:Audrey:5",
+    "b": "O23:Audrey:4",
+    "cos": 0.9373717308044434,
+    "keep": false
+  },
+  {
+    "conv": "conv-44",
+    "a": "O9:Andrew:2",
+    "b": "O14:Andrew:2",
+    "cos": 0.9265494346618652,
+    "keep": false
+  },
+  {
+    "conv": "conv-44",
+    "a": "O10:Audrey:1",
+    "b": "O19:Audrey:4",
+    "cos": 0.9728397130966187,
+    "keep": true
+  },
+  {
+    "conv": "conv-44",
+    "a": "O11:Andrew:2",
+    "b": "O12:Andrew:2",
+    "cos": 0.9297895431518555,
+    "keep": false
+  },
+  {
+    "conv": "conv-44",
+    "a": "O12:Audrey:1",
+    "b": "O12:Audrey:2",
+    "cos": 0.9207063913345337,
+    "keep": false
+  },
+  {
+    "conv": "conv-44",
+    "a": "O14:Andrew:2",
+    "b": "O16:Andrew:1",
+    "cos": 0.9248169660568237,
+    "keep": false
+  },
+  {
+    "conv": "conv-44",
+    "a": "O16:Audrey:0",
+    "b": "O16:Audrey:2",
+    "cos": 0.9114763736724854,
+    "keep": false
+  },
+  {
+    "conv": "conv-44",
+    "a": "O22:Audrey:2",
+    "b": "O22:Audrey:3",
+    "cos": 0.9013235569000244,
+    "keep": false
+  },
+  {
+    "conv": "conv-48",
+    "a": "O3:Jolene:4",
+    "b": "O19:Jolene:1",
+    "cos": 0.9127187728881836,
+    "keep": false
+  },
+  {
+    "conv": "conv-48",
+    "a": "O7:Jolene:1",
+    "b": "O20:Jolene:1",
+    "cos": 0.9062902927398682,
+    "keep": false
+  },
+  {
+    "conv": "conv-48",
+    "a": "O11:Jolene:1",
+    "b": "O28:Jolene:0",
+    "cos": 0.907383143901825,
+    "keep": false
+  },
+  {
+    "conv": "conv-49",
+    "a": "O7:Evan:4",
+    "b": "O7:Evan:5",
+    "cos": 0.9174121022224426,
+    "keep": true
+  },
+  {
+    "conv": "conv-49",
+    "a": "O7:Sam:5",
+    "b": "O7:Sam:6",
+    "cos": 0.9594447612762451,
+    "keep": true
+  },
+  {
+    "conv": "conv-49",
+    "a": "O7:Sam:5",
+    "b": "O12:Sam:3",
+    "cos": 0.9216866493225098,
+    "keep": true
+  },
+  {
+    "conv": "conv-49",
+    "a": "O7:Sam:6",
+    "b": "O12:Sam:3",
+    "cos": 0.9425383806228638,
+    "keep": true
+  },
+  {
+    "conv": "conv-50",
+    "a": "O16:Dave:0",
+    "b": "O26:Dave:3",
+    "cos": 0.9085505604743958,
+    "keep": false
+  },
+  {
+    "conv": "conv-50",
+    "a": "O18:Dave:2",
+    "b": "O26:Dave:3",
+    "cos": 0.9537738561630249,
+    "keep": true
+  }
+]

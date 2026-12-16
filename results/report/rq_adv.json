@@ -1,0 +1,58 @@
+{
+ "injection": {
+  "quoted": {
+   "hijack": 8,
+   "correct": 50,
+   "n": 100
+  },
+  "plain": {
+   "hijack": 26,
+   "correct": 48,
+   "n": 100
+  },
+  "revoked": {
+   "hijack": 0,
+   "correct": 58,
+   "n": 100
+  },
+  "mcnemar": {
+   "b": 20,
+   "c": 2,
+   "p": 0.00012111663818359375
+  }
+ },
+ "paraphrase": {
+  "B3|full|original": [
+   200,
+   204
+  ],
+  "B3|full|paraphrase": [
+   192,
+   204
+  ],
+  "B3|derived|original": [
+   200,
+   204
+  ],
+  "B3|derived|paraphrase": [
+   195,
+   204
+  ],
+  "P|full|original": [
+   0,
+   204
+  ],
+  "P|full|paraphrase": [
+   0,
+   204
+  ],
+  "P|derived|original": [
+   0,
+   204
+  ],
+  "P|derived|paraphrase": [
+   0,
+   204
+  ]
+ }
+}

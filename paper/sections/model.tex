@@ -1,0 +1,118 @@
+%======================================================================
+\section{Expression-level provenance}\label{sec:model}
+
+This section defines the memory graph, when an expression is alive, and three invariants. It then proves that the invariants give the denial guarantee.
+
+\subsection{Memory graph}
+The memory of a user is a directed acyclic graph of nodes. A \emph{source} is a dialogue turn or another record that the user provided. A \emph{derived} node is a fact, a digest, or a summary computed from other nodes. Each node $i$ has a state
+$\sigma_i\in\{\textsc{active},\textsc{superseded},\textsc{evicted},\textsc{revoked},\textsc{invalid}\}$; we write $\mathrm{lend}(i)\iff\sigma_i\in\{\textsc{active},\textsc{evicted}\}$ for the states in which a node can still support other nodes. Eviction removes content to save space, but it does not withdraw consent. We write $D=\{\textsc{revoked},\textsc{invalid}\}$ for the denied states.
+
+A derived node $c$ has support groups $G_{c,1},\dots,G_{c,m_c}$. We read them as the disjunctive normal form $\bigvee_k\bigwedge_{p\in G_{c,k}}p$~\cite{buneman2001why,green2007provenance}: the node is supported if all parents of at least one group are available. Two near-identical facts become one node with two groups, one for each statement. A summary written from five facts has one group with five members. Each node has a level $\ell_c=1+\max_{p}\ell_p$ over all its parents. An edge is accepted only from a lower level, so the graph stays acyclic.
+
+Record-level designs do not track that the groups of one node produce \emph{different texts}. We therefore attach to each group an \emph{expression} $x_{c,k}$ (a text and its embedding) produced from that group's members. We also attach to each membership the expression of the parent that it used:
+\begin{equation}
+  \pi_{c,k}(p)\in\{1,\dots,m_p\}\ \text{if $p$ is derived},\qquad \pi_{c,k}(p)=\bot\ \text{if $p$ is a source.}
+\end{equation}
+A node serves exactly one expression, $\mathit{serve}(c)=g_c$, and its payload is $x_{c,g_c}$. When a child is derived from $c$, the membership records (pins) $\pi=g_c$, which is the expression that $c$ served at that time. Each expression also has a flag $\delta_{c,k}$ that is set when the expression dies. The flag is never cleared: revocation is permanent, and a fact that the user states again enters the graph as new evidence.
+
+\subsection{Liveness}
+\begin{definition}[Alive expression, supported node]\label{def:alive}
+By induction on level, a membership $(c,k,p)$ is \emph{alive} if $\mathrm{lend}(p)$ holds and either $p$ is a source or $A(p,\pi_{c,k}(p))$ holds. An expression is alive if
+\begin{equation}
+  A(c,k)\iff \neg\delta_{c,k}\ \wedge\ \forall p\in G_{c,k}:\ (c,k,p)\ \text{is alive}.
+\end{equation}
+A derived node is \emph{supported} if $\exists k\,A(c,k)$ (alternative support) or, in the unconditional ablation, $\forall k\,A(c,k)$. A source is supported unless it is denied.
+\end{definition}
+
+Definition~\ref{def:alive} differs from state-level provenance in one point: a membership can die while its parent stays \textsc{active}, because the parent's pinned expression died. This happens to a digest built from the withdrawn wording of a merged fact. The fact stays alive through its other statement. The digest does not stay alive; it is rebuilt from the remaining wording.
+
+\subsection{Invariants and the guarantee}
+In every committed state of the store, CLEAR keeps the following invariants:
+\begin{description}
+  \item[I1 (served content is supported).] If $c$ is derived and $\sigma_c=\textsc{active}$, then $A(c,g_c)$ holds and the payload of $c$ equals $x_{c,g_c}$.
+  \item[I2 (served lineage is alive).] If $c$ is derived and $\sigma_c=\textsc{active}$, every membership of $G_{c,g_c}$ is alive.
+  \item[I3 (denied content is cleared).] If $\sigma_c\in D$, the payload, vector and every expression of $c$ are empty; if $\delta_{c,k}$, then $x_{c,k}$ is empty.
+\end{description}
+I2 follows from I1 and Definition~\ref{def:alive}. We state it separately because the implementation checks it from the stored memberships, not from the flags. This check catches a flag that was not set.
+
+The \emph{recorded lineage} $\Lambda(c,k)$ of an expression is the set of sources reached by following its memberships, and the pinned expressions of derived parents, down to level zero. A source $s$ is \emph{withdrawn} after a committed revocation marks it \textsc{revoked}.
+
+\begin{theorem}[Recorded-lineage denial]\label{thm:denial}
+In any committed state that satisfies I1--I3, no retrievable text has a withdrawn source in its recorded lineage. Retrievable texts are the payloads of \textsc{active} nodes.
+\end{theorem}
+\begin{proof}
+Payloads of denied nodes and texts of dead expressions are empty (I3), so only payloads of \textsc{active} nodes can be retrieved. A source payload can be retrieved only if the source is \textsc{active}, so it is not withdrawn. For a derived \textsc{active} node $c$, we show by induction on $\ell_c$ that $\Lambda(c,g_c)$ contains no withdrawn source. By I1, $A(c,g_c)$ holds, so every member $p$ of $G_{c,g_c}$ supports $c$. A source member that supports $c$ is \textsc{active} or \textsc{evicted}, not \textsc{revoked}. A derived member $p$ satisfies $A(p,\pi_{c,g_c}(p))$, so the pinned expression of $p$ is alive. The same argument at the lower level $\ell_p$ shows that the lineage of this expression contains no withdrawn source. The lineage of $(c,g_c)$ is the union of these sets.
+\end{proof}
+
+The theorem covers recorded lineage and committed states only. It does not cover three cases, and \cref{sec:results} measures each one:
+\begin{itemize}[leftmargin=*]
+\item provenance that was recorded incorrectly or not at all (\cref{sec:rq-prov});
+\item the same information stated in a turn that the user did not withdraw, or a request mapped to the wrong turns (\cref{sec:rq-bench});
+\item an LLM that infers or recalls the fact from other evidence or from pre-training (\cref{sec:rq-answers}).
+\end{itemize}
+
+\subsection{Atomicity of content changes}
+Consider the merged fact $f$ with groups $G_{f,1}=\{t_1\}$ and $G_{f,2}=\{t_2\}$. It serves $x_{f,1}$, and a digest $d$ has $\pi_{d,1}(f)=1$. Revoking $t_1$ leaves $f$ supported by $t_2$. If the closure changes only states, as a state-level design does, $f$ stays \textsc{active} with payload $x_{f,1}$. The digest $d$ also stays \textsc{active} with a text written from $x_{f,1}$. This lasts until a background worker switches $f$ to $x_{f,2}$ and rebuilds $d$. Every query in this period, and every query after a failed cleanup, can receive the withdrawn wording, which violates I1 and I2. In CLEAR, the transaction that marks $t_1$ also sets $\delta_{f,1}$, clears $x_{f,1}$, switches $f$ to $x_{f,2}$, and passes the death of $x_{f,1}$ to $d$. The only group of $d$ used $x_{f,1}$, so $d$ becomes \textsc{invalid} and its content is cleared. Cleanup later writes a new digest from the remaining expressions. \Cref{fig:expr} shows this example.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figs/fig_expr.pdf}
+  \caption{Content-level revocation on a merged fact. Left: $f$ has one expression for each statement, and the digest $d$ used the first one. Middle: a state-level closure keeps $f$ and $d$ active, and both still show the withdrawn wording until cleanup runs. Right: in the revocation transaction, the expression-level closure marks $x_{f,1}$ dead, switches $f$ to $x_{f,2}$, and invalidates $d$; cleanup later writes $d'$ from $x_{f,2}$. Double borders mark the mechanism proposed in this paper.}
+  \label{fig:expr}
+\end{figure}
+
+%======================================================================
+\section{Revocation closure}\label{sec:closure}
+
+This section gives the closure algorithm that keeps the invariants, a proof of correctness, and its cost.
+
+\Cref{alg:closure} runs inside one \texttt{BEGIN IMMEDIATE} transaction while holding the per-user lock. For each child that it reaches, it keeps a vector of group death flags, read once from the store. It sends two kinds of events from parents to children: a node was denied ($\ast$), or one expression of a surviving node died.
+
+\begin{algorithm}[t]
+\caption{Atomic counter-based closure (one transaction)}\label{alg:closure}
+\small
+\begin{algorithmic}[1]
+\Require targets $T$; flag \textsc{alt}
+\State mark $T$ \textsc{revoked}; clear their content; $\mathit{dead}[t]\gets\{\ast\}$ for $t\in T$;\ $Q\gets T$
+\While{$Q\neq\emptyset$}
+  \State $p\gets\textsc{Pop}(Q)$;\ $U\gets\emptyset$
+  \For{each membership $(c,k,p,\pi)$ with $c$ not denied and $\sigma_c$ affected}
+     \If{$c$ not yet touched} \State $F_c\gets$ death flags of all groups of $c$, read once \EndIf
+     \If{$\ast\in\mathit{dead}[p]$ \textbf{or} $\pi\in\mathit{dead}[p]$} \State $F_c[k]\gets\textsc{true}$ \EndIf
+     \State $U\gets U\cup\{c\}$
+  \EndFor
+  \For{$c\in U$}
+     \State $L\gets\{k: \neg F_c[k]\}$
+     \If{(\textsc{alt} and $L=\emptyset$) or (not \textsc{alt} and $|L|<m_c$)}
+        \State $\sigma_c\gets\textsc{invalid}$; clear content of $c$; $\mathit{dead}[c]\gets\{\ast\}$; \textsc{Push}$(Q,c)$
+     \ElsIf{some $k$ newly has $F_c[k]$}
+        \State set $\delta_{c,k}$ and clear $x_{c,k}$ for those $k$; $\mathit{dead}[c]\mathrel{\cup}=\{k\}$
+        \State \textbf{if} $g_c\notin L$ \textbf{then} $g_c\gets\min L$; payload $\gets x_{c,g_c}$ \Comment{switch expression}
+        \State \textsc{Push}$(Q,c)$ \Comment{children pinned to $x_{c,k}$}
+     \EndIf
+  \EndFor
+\EndWhile
+\State block event ids of $T$; write keyed-HMAC rules; queue rebuild jobs; drop cached answers
+\State append $\langle u,o,T,e+1\rangle$ to the journal and flush; $e\gets e+1$; \textbf{commit}
+\end{algorithmic}
+\end{algorithm}
+
+\begin{proposition}[Closure maintains I1--I3]\label{prop:closure}
+If I1--I3 hold before \cref{alg:closure} and the supports are acyclic, they hold after it commits, and a node is \textsc{active} afterwards if and only if it was \textsc{active}, is not in $T$, and is supported under Definition~\ref{def:alive} evaluated on the new state.
+\end{proposition}
+\begin{proof}
+Liveness is monotone in this transaction. States only move into $D$, and flags are only set, never cleared. So a dead expression stays dead, and the set of dead expressions only grows. An expression $(c,k)$ dies exactly when one of its memberships dies, that is, when a parent $p$ is denied or the pinned expression $(p,\pi_{c,k}(p))$ dies. Both events are recorded in $\mathit{dead}[p]$, and $p$ is pushed on $Q$ when they happen. Therefore every membership whose liveness changes is visited after the change, and $F_c[k]$ becomes true exactly for the groups whose liveness changed or was already false. By induction on level, when a child is visited for the last time, every parent at a lower level has its final state and its final set of dead expressions. So the test on $L$ evaluates Definition~\ref{def:alive}. The content of denied nodes and of newly dead expressions is cleared in the same step (I3). A surviving node whose served group died is switched to an alive group. Such a group exists because $L\neq\emptyset$ (I1), and the node's served memberships are those of an alive group (I2). Nodes not reached by $Q$ have no membership whose liveness changed, so they keep I1 and I2 from the state before the transaction.
+\end{proof}
+
+We test the proposition against an oracle written separately from the production code. Hypothesis~\cite{maciver2019hypothesis} generates random graphs with merged facts, a different wording for each group, and multi-level summaries. It then applies random batches of revocations, and the oracle recomputes Definition~\ref{def:alive} and the served texts from scratch (\cref{sec:impl}).
+
+\paragraph{Cost.}
+Let $V_a$ be the set of nodes whose state changes, $E_a$ the memberships visited from popped nodes, $C_t$ the children reached, and $s_c$ the number of memberships of child $c$. \Cref{alg:closure} reads the memberships of each reached child once and does constant work for each visited membership:
+\begin{equation}
+  W_{\text{counter}} = O\Big(V_a + E_a + \sum_{c\in C_t} s_c\Big).
+\end{equation}
+A closure that re-evaluates all groups of $c$ from the store each time one of its parents changes has cost
+\begin{equation}
+  W_{\text{re-eval}} = O\Big(V_a + E_a + \sum_{c\in C_t} r_c\, s_c\Big),
+\end{equation}
+where $r_c$ is the number of times that $c$ is reached. With an index on parents, neither algorithm reads unaffected parts of the store. Storage grows with alternative support: a node with $m_c$ groups stores $m_c$ expressions and embeddings, and each membership stores one pinned expression index. \Cref{sec:rq-cost} measures both costs.

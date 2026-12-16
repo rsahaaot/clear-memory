@@ -1,0 +1,30 @@
+%======================================================================
+\section{Serving, recovery, and their guarantees}\label{sec:serving}
+
+This section describes how committed content reaches answers. It also describes how the service behaves under concurrent requests, cleanup failure, replay, restart, and restore.
+
+\subsection{Retrieval reads committed content only}
+Retrieval takes a set of candidates from an in-memory vector index. Before a candidate can enter a prompt, it is checked again against the SQL database. The node must belong to the authenticated user, be \textsc{active}, and have a payload. A derived node must also serve an expression that exists and is not dead. This second check is an extra safeguard for I1: a stale vector index or a bug in switching expressions can only remove a candidate, never expose withdrawn text. Records enter the prompt as quoted data with opaque identifiers, and the system prompt tells the model to ignore instructions inside records.
+
+\subsection{Epoch check before an answer is returned}
+A query reads the user's committed epoch $e_0$, retrieves evidence, and asks the LLM to write the answer into a private buffer. Before it returns the answer, the query takes the same per-user lock that revocations use. It reads the epoch $e_1$ and the states of its evidence again, and it returns the answer only if $e_1=e_0$ and every evidence node is still \textsc{active}. Otherwise, it discards the buffer and tries once more with new evidence. A second conflict returns HTTP~409. Cache keys include the epoch, and each revocation deletes the user's cached answers in its transaction.
+
+\begin{proposition}[No stale answers]\label{prop:fence}
+Let revocation $r$ commit at epoch $e_r$. No answer that the service returns after $r$ commits was generated from evidence that $r$ denied.
+\end{proposition}
+\begin{proof}
+Returning an answer and committing a revocation both run under the per-user lock, so they happen in a fixed order. An answer returned after $r$ reads $e_1\geq e_r$. If its evidence was read before $r$ committed, then $e_0<e_r$ and the buffer is discarded. If its evidence was read after $r$ committed, the second retrieval check removed every node that $r$ denied. The moment of return is the linearization point of a query~\cite{herlihy1990linearizability}.
+\end{proof}
+
+The proposition covers \emph{buffered} answers, which is what the API returns: one HTTP response after the check. A streaming endpoint that sends tokens as they are generated cannot meet this guarantee, because tokens leave the service before the check. A revocation that commits during a stream can only stop the remaining tokens. No memory service can recall text that was delivered to the user before $r$ committed. The reference service is one process with one SQLite database; several workers would need a shared transactional check.
+
+\subsection{Physical cleanup}
+Because content is cleared in the revocation transaction, cleanup no longer decides what is visible. A background job, which can be retried, rebuilds each invalidated summary or digest as a new node from the remaining expressions of its parents (or their replacements). It works in level order, so a level-2 digest is rebuilt from rebuilt level-1 digests. It then checkpoints the write-ahead log with SQLite's \texttt{secure\_delete} option and checks that no denied node and no dead expression holds content. Only then is the job marked complete. If the job fails, the summary stays \textsc{invalid}: the summary is not available until a retry, but nothing withdrawn is served. We do not claim erasure from storage media, file-system snapshots, operating-system backups, or provider logs.
+
+\subsection{Replay, restart, and restore}
+Each user has an increasing event sequence number. An event whose identifier was revoked is rejected, even with a new sequence number. An event at or below the user's highest sequence number is rejected as stale. A new event with a new identifier and the same content is accepted: the user is allowed to say something again, and we treat this as new consent. A stricter policy rejects claims whose canonical key was revoked, unless the event has an explicit consent flag. Revocation rules store keyed HMACs of node ids and claim keys, never plain text.
+
+The journal entry of a revocation is written and flushed to disk before the transaction commits. The entry includes the revoked event identifiers, their sequence numbers, and the user's highest sequence number. At start-up, recovery reads every journal entry and runs the closure again for any target that is not denied. This step covers a database restored from a backup taken before the forget, and a crash between the journal flush and the commit. If the backup is older than the event itself, recovery recreates the revoked event record and the sequence limit. Recovery then deletes cached answers, and only after that does the service accept requests. A crash before the journal flush leaves neither the journal entry nor the commit, so the forget was never confirmed and the client must retry. A crash after the flush is completed by recovery, whether or not the commit happened. In both cases, no revocation is applied partially, because states and content change in one transaction.
+
+\subsection{Threat model}
+In scope: stale retrieval, cached answers, mixed summaries, and duplicate expressions; answers generated during a forget; replay of old events; restore of old backups; crashes during revocation; instructions stored in memory; and cross-tenant access through the API. Out of scope: parameter unlearning, inference of a fact from other evidence or from pre-training, a malicious operator with database access, distributed exactly-once delivery, and legal certification of erasure. Logical denial, physical deletion, and legal compliance are different claims, and we make only the first two.

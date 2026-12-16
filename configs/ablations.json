@@ -1,0 +1,10 @@
+{
+  "B0_no_forgetting":        {"_note": "no revocation is applied; all memory stays eligible"},
+  "B3_vector_only_deletion": {"provenance": false, "replay_registry": false, "rebuild_summaries": false},
+  "B4_unconditional":        {"alt_support": false, "rebuild_summaries": false},
+  "P_clear":                 {},
+  "A1_no_provenance":        {"provenance": false},
+  "A2_no_alt_support":       {"alt_support": false},
+  "A3_no_epoch_fence":       {"epoch_fence": false},
+  "budget_policies":         ["fifo", "lru", "decay", "utility"]
+}

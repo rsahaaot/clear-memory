@@ -1,0 +1,231 @@
+{
+ "nli_route": {
+  "single": 128,
+  "pair": 40,
+  "triple": 26,
+  "fallback": 1994
+ },
+ "n_obs": 2188,
+ "rows": [
+  {
+   "map": "oracle",
+   "full": [
+    0,
+    1152
+   ],
+   "derived": [
+    0,
+    1152
+   ],
+   "lost": 0,
+   "ret": 83845,
+   "edges": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "multi_turn_all_found": 1.0,
+    "unattributed": 0.0
+   }
+  },
+  {
+   "map": "nli",
+   "full": [
+    27,
+    1152
+   ],
+   "derived": [
+    29,
+    1152
+   ],
+   "lost": 19,
+   "ret": 83845,
+   "edges": {
+    "precision": 0.6919037199124727,
+    "recall": 0.7163570457634798,
+    "f1": 0.7039180765805878,
+    "obs_fully_covered": 0.7180073126142597,
+    "unattributed": 0.0,
+    "multi_turn_obs": 14,
+    "multi_turn_all_found": 0.0,
+    "multi_turn_exact": 0.0,
+    "edges_pred": 2285,
+    "edges_gold": 2207
+   }
+  },
+  {
+   "map": "top1",
+   "full": [
+    30,
+    1152
+   ],
+   "derived": [
+    32,
+    1152
+   ],
+   "lost": 17,
+   "ret": 83845,
+   "edges": {
+    "precision": 0.7138939670932358,
+    "recall": 0.7077480743090168,
+    "f1": 0.7108077360637087,
+    "obs_fully_covered": 0.7093235831809872,
+    "unattributed": 0.0,
+    "multi_turn_obs": 14,
+    "multi_turn_all_found": 0.0,
+    "multi_turn_exact": 0.0,
+    "edges_pred": 2188,
+    "edges_gold": 2207
+   }
+  },
+  {
+   "map": "thresh",
+   "full": [
+    21,
+    1152
+   ],
+   "derived": [
+    22,
+    1152
+   ],
+   "lost": 28,
+   "ret": 83845,
+   "edges": {
+    "precision": 0.5867465867465868,
+    "recall": 0.7983688264612596,
+    "f1": 0.6763915547024952,
+    "obs_fully_covered": 0.7989031078610603,
+    "unattributed": 0.0,
+    "multi_turn_obs": 14,
+    "multi_turn_all_found": 0.21428571428571427,
+    "multi_turn_exact": 0.07142857142857142,
+    "edges_pred": 3003,
+    "edges_gold": 2207
+   }
+  },
+  {
+   "map": "session",
+   "full": [
+    0,
+    1152
+   ],
+   "derived": [
+    0,
+    1152
+   ],
+   "lost": 406,
+   "ret": 83845,
+   "edges": {
+    "precision": 0.08712734931950745,
+    "recall": 0.974626189397372,
+    "f1": 0.1599553820412716,
+    "obs_fully_covered": 0.9744058500914077,
+    "unattributed": 0.0,
+    "multi_turn_obs": 14,
+    "multi_turn_all_found": 1.0,
+    "multi_turn_exact": 0.0,
+    "edges_pred": 24688,
+    "edges_gold": 2207
+   }
+  },
+  {
+   "map": "missing0.1",
+   "full": [
+    170,
+    1152
+   ],
+   "derived": [
+    180,
+    1152
+   ],
+   "lost": 0,
+   "ret": 83845,
+   "edges": {
+    "precision": 1.0,
+    "recall": 0.8953330312641595,
+    "f1": 0.944776476213244,
+    "obs_fully_covered": 0.8944241316270567,
+    "unattributed": 0.10420475319926874,
+    "multi_turn_obs": 14,
+    "multi_turn_all_found": 0.7857142857142857,
+    "multi_turn_exact": 0.7857142857142857,
+    "edges_pred": 1976,
+    "edges_gold": 2207
+   }
+  },
+  {
+   "map": "missing0.4",
+   "full": [
+    536,
+    1152
+   ],
+   "derived": [
+    541,
+    1152
+   ],
+   "lost": 0,
+   "ret": 83845,
+   "edges": {
+    "precision": 1.0,
+    "recall": 0.5949252378794744,
+    "f1": 0.7460227272727273,
+    "obs_fully_covered": 0.5941499085923218,
+    "unattributed": 0.4026508226691042,
+    "multi_turn_obs": 14,
+    "multi_turn_all_found": 0.2857142857142857,
+    "multi_turn_exact": 0.2857142857142857,
+    "edges_pred": 1313,
+    "edges_gold": 2207
+   }
+  },
+  {
+   "map": "wrong0.1",
+   "full": [
+    13,
+    1152
+   ],
+   "derived": [
+    14,
+    1152
+   ],
+   "lost": 4,
+   "ret": 83845,
+   "edges": {
+    "precision": 0.9043951064793838,
+    "recall": 0.9043951064793838,
+    "f1": 0.9043951064793838,
+    "obs_fully_covered": 0.9040219378427788,
+    "unattributed": 0.0,
+    "multi_turn_obs": 14,
+    "multi_turn_all_found": 0.7142857142857143,
+    "multi_turn_exact": 0.7142857142857143,
+    "edges_pred": 2207,
+    "edges_gold": 2207
+   }
+  },
+  {
+   "map": "wrong0.4",
+   "full": [
+    51,
+    1152
+   ],
+   "derived": [
+    52,
+    1152
+   ],
+   "lost": 21,
+   "ret": 83845,
+   "edges": {
+    "precision": 0.6062528318985048,
+    "recall": 0.6062528318985048,
+    "f1": 0.6062528318985048,
+    "obs_fully_covered": 0.6028336380255942,
+    "unattributed": 0.0,
+    "multi_turn_obs": 14,
+    "multi_turn_all_found": 0.21428571428571427,
+    "multi_turn_exact": 0.21428571428571427,
+    "edges_pred": 2207,
+    "edges_gold": 2207
+   }
+  }
+ ]
+}

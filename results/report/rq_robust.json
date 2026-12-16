@@ -1,0 +1,40 @@
+{
+ "crash": {
+  "trials": 120,
+  "acked_ops_total": 79,
+  "inflight_total": 15,
+  "inflight_applied": 15,
+  "inflight_not_applied": 0,
+  "mixed": 0,
+  "violations_before_cleanup": 0,
+  "violations_after": 0,
+  "acked_not_applied": 0,
+  "bad_retrieval": 0,
+  "recovery_ms_median": 6.743872000242845
+ },
+ "race": {
+  "P": {
+   "stale": 0,
+   "after_commit": 28,
+   "retries": 27,
+   "conflict": 0,
+   "cache_res": 0,
+   "n": 30,
+   "gen_s_median": 16.930950660500457
+  },
+  "A3_no_fence": {
+   "stale": 22,
+   "after_commit": 28,
+   "retries": 0,
+   "conflict": 0,
+   "cache_res": 22,
+   "n": 30,
+   "gen_s_median": 10.707556263001607
+  },
+  "mcnemar": {
+   "b": 22,
+   "c": 0,
+   "p": 4.76837158203125e-07
+  }
+ }
+}

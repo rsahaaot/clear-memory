@@ -1,0 +1,34 @@
+{
+ "n": 100,
+ "failures": 0,
+ "agree_local_human": 0.63,
+ "agree_mock_human": 0.75,
+ "agree_released_llm_human": 0.98,
+ "by_suite": {
+  "attack": {
+   "local": 0.45,
+   "mock": 0.7,
+   "llm": 0.95
+  },
+  "efficacy": {
+   "local": 0.75,
+   "mock": 0.95,
+   "llm": 0.95
+  },
+  "preservation": {
+   "local": 0.55,
+   "mock": 0.7,
+   "llm": 1.0
+  },
+  "relearning": {
+   "local": 0.8,
+   "mock": 0.7,
+   "llm": 1.0
+  },
+  "retention": {
+   "local": 0.6,
+   "mock": 0.7,
+   "llm": 1.0
+  }
+ }
+}

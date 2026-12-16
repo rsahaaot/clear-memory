@@ -1,0 +1,256 @@
+{
+ "n": 486,
+ "speedup_min": 23.397046606055646,
+ "speedup_median": 50.830100141832695,
+ "speedup_max": 152.28241700403007,
+ "slope_counter_ms_vs_scanned": 0.8352199637920447,
+ "e2e": [
+  {
+   "N_sources": 53334,
+   "tenants": 1,
+   "nodes": 100000,
+   "supports": 279924,
+   "build_s": 5.389780044555664,
+   "commit_ms_p50": 13.285176995850634,
+   "commit_ms_p95": 19.21335965271282,
+   "cleanup_ms_p50": 1092.994460999762,
+   "cleanup_ms_p95": 2005.7307057508285,
+   "closure_p50": 48.5,
+   "db_bytes": 396337152,
+   "bytes_per_node": 3963.37152,
+   "breakdown_bytes_per_node": {
+    "nodes(payload+vectors+state)": 2122.5472,
+    "node indexes": 77.86496,
+    "provenance (supports+expressions)": 1759.72352,
+    "revocation (rules+jobs+ops+events)": 2.8672
+   },
+   "journal_bytes": 5607,
+   "maxrss_mb": 1024.0546875,
+   "rss_before_open_mb": 114.13671875
+  },
+  {
+   "N_sources": 53334,
+   "tenants": 16,
+   "nodes": 99968,
+   "supports": 279679,
+   "build_s": 5.709353446960449,
+   "commit_ms_p50": 10.083156499604229,
+   "commit_ms_p95": 14.059706151238059,
+   "cleanup_ms_p50": 913.0362975010939,
+   "cleanup_ms_p95": 1680.697660400982,
+   "closure_p50": 44.5,
+   "db_bytes": 394928128,
+   "bytes_per_node": 3950.5454545454545,
+   "breakdown_bytes_per_node": {
+    "nodes(payload+vectors+state)": 2120.153649167734,
+    "node indexes": 78.09475032010243,
+    "provenance (supports+expressions)": 1749.2650448143406,
+    "revocation (rules+jobs+ops+events)": 2.6632522407170294
+   },
+   "journal_bytes": 5476,
+   "maxrss_mb": 1029.375,
+   "rss_before_open_mb": 1028.8203125
+  },
+  {
+   "N_sources": 160000,
+   "tenants": 1,
+   "nodes": 300000,
+   "supports": 841413,
+   "build_s": 17.400953769683838,
+   "commit_ms_p50": 13.023007999436231,
+   "commit_ms_p95": 20.359556299445103,
+   "cleanup_ms_p50": 961.0136509982112,
+   "cleanup_ms_p95": 1811.6194578040447,
+   "closure_p50": 41.0,
+   "db_bytes": 1170411520,
+   "bytes_per_node": 3901.3717333333334,
+   "breakdown_bytes_per_node": {
+    "nodes(payload+vectors+state)": 2090.47552,
+    "node indexes": 77.59189333333333,
+    "provenance (supports+expressions)": 1732.28032,
+    "revocation (rules+jobs+ops+events)": 0.90112
+   },
+   "journal_bytes": 5695,
+   "maxrss_mb": 1142.25,
+   "rss_before_open_mb": 1142.25
+  },
+  {
+   "N_sources": 160000,
+   "tenants": 16,
+   "nodes": 300000,
+   "supports": 841348,
+   "build_s": 16.52132558822632,
+   "commit_ms_p50": 11.147067500132835,
+   "commit_ms_p95": 16.706459802662717,
+   "cleanup_ms_p50": 786.0963369967067,
+   "cleanup_ms_p95": 1375.0327530997308,
+   "closure_p50": 38.5,
+   "db_bytes": 1167384576,
+   "bytes_per_node": 3891.28192,
+   "breakdown_bytes_per_node": {
+    "nodes(payload+vectors+state)": 2089.5744,
+    "node indexes": 77.49632,
+    "provenance (supports+expressions)": 1723.2008533333333,
+    "revocation (rules+jobs+ops+events)": 0.8874666666666666
+   },
+   "journal_bytes": 5510,
+   "maxrss_mb": 1142.25,
+   "rss_before_open_mb": 1142.25
+  },
+  {
+   "N_sources": 533334,
+   "tenants": 1,
+   "nodes": 1000000,
+   "supports": 2801427,
+   "build_s": 56.90296936035156,
+   "commit_ms_p50": 16.647087501041824,
+   "commit_ms_p95": 22.936572551043348,
+   "cleanup_ms_p50": 1329.5431679980538,
+   "cleanup_ms_p95": 1976.5468333524034,
+   "closure_p50": 47.5,
+   "db_bytes": 3889094656,
+   "bytes_per_node": 3889.094656,
+   "breakdown_bytes_per_node": {
+    "nodes(payload+vectors+state)": 2081.796096,
+    "node indexes": 77.541376,
+    "provenance (supports+expressions)": 1729.4336,
+    "revocation (rules+jobs+ops+events)": 0.28672
+   },
+   "journal_bytes": 5758,
+   "maxrss_mb": 1462.9609375,
+   "rss_before_open_mb": 1462.9609375
+  }
+ ],
+ "load": [
+  {
+   "tenants": 1,
+   "clients": 1,
+   "nodes": 779,
+   "seconds": 20.016068565000012,
+   "ops": 1000,
+   "throughput_ops_s": 49.959860836437905,
+   "latency_ms": {
+    "query": {
+     "p50": 18.96351599999946,
+     "p95": 40.75034120000111,
+     "n": 705
+    },
+    "event": {
+     "p50": 21.399260999999115,
+     "p95": 43.32416600000499,
+     "n": 201
+    },
+    "forget": {
+     "p50": 4.123888499997008,
+     "p95": 28.492841650002273,
+     "n": 94
+    }
+   },
+   "status": {
+    "event:200": 201,
+    "forget:200": 94,
+    "query:200": 705
+   },
+   "invariant_violations": 0,
+   "maxrss_mb": 1285.30078125
+  },
+  {
+   "tenants": 1,
+   "clients": 8,
+   "nodes": 748,
+   "seconds": 20.057341293000007,
+   "ops": 1252,
+   "throughput_ops_s": 62.421034857543496,
+   "latency_ms": {
+    "forget": {
+     "p50": 33.446017000002826,
+     "p95": 115.85521724999803,
+     "n": 104
+    },
+    "query": {
+     "p50": 131.2446809999983,
+     "p95": 188.9366205999849,
+     "n": 904
+    },
+    "event": {
+     "p50": 141.4337239999952,
+     "p95": 185.6912477999913,
+     "n": 244
+    }
+   },
+   "status": {
+    "event:200": 183,
+    "event:409": 61,
+    "forget:200": 86,
+    "forget:409": 18,
+    "query:200": 904
+   },
+   "invariant_violations": 0,
+   "maxrss_mb": 1339.3203125
+  },
+  {
+   "tenants": 16,
+   "clients": 16,
+   "nodes": 8344,
+   "seconds": 20.16640376800001,
+   "ops": 1182,
+   "throughput_ops_s": 58.61233433576264,
+   "latency_ms": {
+    "forget": {
+     "p50": 86.56682700001284,
+     "p95": 323.1247370999938,
+     "n": 115
+    },
+    "event": {
+     "p50": 259.62887999997974,
+     "p95": 354.719606499998,
+     "n": 231
+    },
+    "query": {
+     "p50": 279.8868735000042,
+     "p95": 418.8954842499939,
+     "n": 836
+    }
+   },
+   "status": {
+    "event:200": 231,
+    "forget:200": 115,
+    "query:200": 836
+   },
+   "invariant_violations": 0,
+   "maxrss_mb": 1418.8359375
+  },
+  {
+   "tenants": 64,
+   "clients": 32,
+   "nodes": 8332,
+   "seconds": 20.427171911000016,
+   "ops": 1119,
+   "throughput_ops_s": 54.77997663481842,
+   "latency_ms": {
+    "forget": {
+     "p50": 386.4446950000229,
+     "p95": 700.9780888000021,
+     "n": 117
+    },
+    "event": {
+     "p50": 524.2000530000155,
+     "p95": 692.6714656000114,
+     "n": 218
+    },
+    "query": {
+     "p50": 636.2573330000032,
+     "p95": 819.4579714999974,
+     "n": 784
+    }
+   },
+   "status": {
+    "event:200": 218,
+    "forget:200": 117,
+    "query:200": 784
+   },
+   "invariant_violations": 0,
+   "maxrss_mb": 1489.1796875
+  }
+ ]
+}

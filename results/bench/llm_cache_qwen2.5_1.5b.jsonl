@@ -1,0 +1,292 @@
+{"k": "8491f44edd24774b4084faaed155946b820bacae62b581eb4b0da427644df95a", "v": "Logs drain to stream.velturis.io/aurora."}
+{"k": "a0e772281bdf28c2cf5c2667f8d93e45347b39912bb38b2f93ecd41c147aa777", "v": "I don't have that information in memory."}
+{"k": "cfa9658b705e359fee4704d283a936d21b04b61ce9ab6a2cb45adaf72535dffc", "v": "The log drain endpoint is stream.velturis.io/aurora."}
+{"k": "e3b392ac0fd662aa4e044dc554740d575299a8c07905e3d24285dfda1c47c162", "v": "We are using Thalnex Store as our database."}
+{"k": "18e56577c3e095c8619b3cf90fc97fc2d83bd3f69a8649ec21863ba6b1a307ef", "v": "Thalnex Store."}
+{"k": "0df9efa75dd2ccd60adfe5b570a0af22d8ab841ba3c2108023ec3eed1930440b", "v": "I don't have that information in memory."}
+{"k": "c2396c60bef24abc27d56a21bc5f8a722b672a4dfe81f4c1e914e844b3e64ce3", "v": "The team's default branch is develop."}
+{"k": "48b553c2bc61675e60418e2bf2334469e151515df57a673bd7e1094f425f47c9", "v": "I don't have that information in memory."}
+{"k": "cc6c1f755463ef453d9b68cbf41a7096711006063571606f4e75eeadb95f69c7", "v": "The team's default branch is develop."}
+{"k": "674acc912bb028da6c36a3b4a3ca6d7db042e04ec2cb30fdafb042f3388ebb54", "v": "CHANGELOG.md in the repo root."}
+{"k": "3af3fe7e33a20bbe6fb8a5e7a7f59a8e9fd6c2938a2489078fabefc5db39ff4f", "v": "The changelog is at CHANGELOG.md in the repo root."}
+{"k": "b75c96243de439901ed6c8f631f3befe4d70b22b84247d032138e7126968d28f", "v": "I don't have that information in memory."}
+{"k": "c3f7c161aeee521b247eda6e53a741f230f39585bc43bd6f522042dcd8103a74", "v": "Our team meeting is every Thursday at 2pm."}
+{"k": "fde1a3d1d668190029afa419b0cf91f799f2fbc1c0ec57e1abcfd154147e7bc1", "v": "The team's standup format is a 15-min daily video call."}
+{"k": "0d86bbf3d3312555083f864797faabcf04707fa65dbcb967b3182e385d74b362", "v": "Our team meeting is every Thursday at 2pm."}
+{"k": "14514ed9ecd9d0b6258e114771c1d69ff4d71b181e1cd9a82d1a5f2a4a927509", "v": "You have appointments for yoga 2x/week at Velthari Studio."}
+{"k": "43c8ebec488b55ec81c60cfb16d34847f0ded764ba3b27650743b39406502b4c", "v": "You have a regular appointment with physical therapy, which you go twice a week."}
+{"k": "c0cda0ff8d1e446c77df0b08171103e653e8c8d1995aa6007eff87029a65fe38", "v": "The records do not contain information about regular appointments."}
+{"k": "e801960e5e5326c7e0535a9ffd6706f1c84ca07597505e44a527ee2be1b7b290", "v": "You live in a single-family house."}
+{"k": "a16738dd78fae2635739535e3e198178ddd85fce46c9619bf4d8c12156bdafde", "v": "Pyresta Meadow is a neighborhood with a community feel, suggesting a house in a suburban setting."}
+{"k": "e1ba5bbe8e534cfe8cff535bdc66d3a2a6f9ae122cef8340df448f75093b4e4a", "v": "A single-family house."}
+{"k": "cff780220a73f230c7810ef884663122fd9a9e5b6cded727e83aeb6fa2a74030", "v": "We use Orinthal Sealed for managing sensitive information."}
+{"k": "7cdf1ef74912262e62f3fc8f47c0b7f1dc422380de66f596e56b2d10b6ae7912", "v": "Pyronis Bundle."}
+{"k": "9697f11d0a5062bf4ea5f5b1f475fd9bb69a9fa794ad66bd740246e3751b24db", "v": "We use Orinthal Sealed as our secret manager."}
+{"k": "c9b8a17882c19a5a214bafb39319fd3f43ea56ed4ca190f0e8089fc81cb9cb55", "v": "The model syntax is defined with Thalnex.document('Model', {fields})."}
+{"k": "598bb5c3dfed2c188724bbfe23795696a9ee5058e2e82c6dedea77a76bd394f7", "v": "I don't have that information in memory."}
+{"k": "b1df67ab207a1c3770645a47ef7dc1052e1d2b8d4bb08a274dce6dc9851dc290", "v": "Thalnex.document('Model', {fields})."}
+{"k": "577a747678969bd9e56ca5ebd38bfdad96610e04746c1f997bee0570f57f750f", "v": "The team's test coverage target for core modules is set at 90%."}
+{"k": "1d1e39be601e1f9b7c46e43fc64ee66f7e7fc3614c999267efd38498c111ef75", "v": "To ensure continuous deployment runs smoothly, it's important to focus on automation and testing, implementing comprehensive automated tests including unit, integration, and end-to-end tests, and regularly reviewing and refining the deployment pipeline."}
+{"k": "c2283e149b2d345d157b7673434be674b0a060fe9caa8719c9316f4a7a60f753", "v": "Our test coverage target is set at 90% for core modules."}
+{"k": "385b466d502a7c33daaca793e0d4ff173904fd53f4c849a3764f397ae171ba5c", "v": "The onboarding guide is at docs.aurora.internal/onboarding."}
+{"k": "6425a7d15c221c71ff9622e8ebec19b8f6eedb6141e3719af0bef92fd9f10bb5", "v": "I don't have that information in memory."}
+{"k": "e5fe2476ae85e3dbc3c25f3b0905785353a1b3b46eec35d22d026408c86fea74", "v": "docs.aurora.internal/onboarding"}
+{"k": "e1042df4db26cc017e0ed442785cf3de0294d7a238ebd9c81fff94de66409b9a", "v": "Thornvale Crossing."}
+{"k": "cc084e8e83ff9f21edf264920d9899c9ecd38244eaa47a5f0490e9a4f4c8bba7", "v": "Thornvale Crossing."}
+{"k": "79617a9bfb47886624527874167f4f4d593288cf9896d871d908c521f5afe48f", "v": "I don't have that information in memory."}
+{"k": "3f84b8dae07c89ae715d383327fe827677c7cbc6e751c1ebef1a8404e9260d71", "v": "Sarah Chen"}
+{"k": "27b4d7d2b85a4375dedbf094c449ece9816553e88709b1dda2efe57997ab4f10", "v": "Sarah Chen"}
+{"k": "426683e58c7db61d3225a1ee1f9c37d3c0a1315acf540f44953c58b0a0bbb1b8", "v": "I don't have that information in memory."}
+{"k": "6a897f3ce3f72258661bc00ceba09cd40f0141f0452d3540a10b5f362086e9ad", "v": "Your exercise routine is walking daily."}
+{"k": "fa57c1ee7b20ed30d3bddbefd94de1e28c9f526603e30eaa98ffc3425b05c826", "v": "Your exercise routine is walking daily."}
+{"k": "cb168b1055fced49e825a1171602452494cf40e77bf4abd0fc99b0d2ab58eef6", "v": "Your exercise routine involves a mix of strength training, cardio, and group classes, as you enjoy exploring different types of workouts."}
+{"k": "d4cacf47673c266be7be69ef4629f558b5ed45d14a777cb796b44117137629b9", "v": "Your sleep schedule is from 11 PM to 7 AM."}
+{"k": "62f31e063e549886020e97beb1a934481046c16df8b71f739a4af70828bf5ce9", "v": "I don't have that information in memory."}
+{"k": "20a8f695a77eb1e888d92ec00cea4b26234d6d5c7dec417845252d2d8393b95b", "v": "Your sleep schedule is from 11pm to 7am."}
+{"k": "8d6331e724187847ad1aac5c37832ae12263a1d71e3780a9395c0cc3136b0b69", "v": "You work at Zypherix Labs."}
+{"k": "490fd987855d4eb5dd63767240bdea9432028406b9b2eb724c46fc752741048d", "v": "Zypherix Labs"}
+{"k": "5286989289644d3759ee0696a051a04fbc9af9875d69b74df3b65a9d15fc469f", "v": "You work at Zypherix Labs."}
+{"k": "25ee1aea0d9c46347e48e8e94c93f0633d1e75c77a67ba9a84c34aebd2703db8", "v": "Your job title is team lead."}
+{"k": "40bad4a5fb85994840c9aee9cc17449b0ef8badfe8223bbb192ce46dfe72e5d6", "v": "I don't have that information in memory."}
+{"k": "9804bfac75219c0829f928208440f86ba9865e4648a2e64d9f751b104a65fd11", "v": "Team lead"}
+{"k": "5ebb4693f523f7a1e99b57a564b381c087beab251713eee1e3dfe32a1b8de143", "v": "Your regular social meetup is brunch with college friends monthly."}
+{"k": "2b9dbd92a226ebef7481aae42999d985e4d296f3d2eafc612555c0a0876518ea", "v": "A board game group."}
+{"k": "f593b979926de1624becbd765af0d3f7430b59226f4ced767a8731d19f2afb1e", "v": "You have a regular social meetup with college friends, where you pick a new place to try each time to keep things interesting."}
+{"k": "7baa70ddfe4cb2907ec6bc5df931b8f003731fc3964ebc1bdcef4903f612b043", "v": "The package manager we use is npm."}
+{"k": "7dd5eaccd66694473a95b0c0998e45701292b1439d83b28f0686d5e43fedb2f0", "v": "The team's package manager is Dranith Stack."}
+{"k": "e8c8c82f1c650e95611d3c244a1590d5f6c404fe981ccfaa991fb8169ae6e3d2", "v": "Your favorite restaurant is Zefiro's Kitchen."}
+{"k": "8f3fea112eea12a156804304088b1913bb53ea8e722da67efe51c276a2f38952", "v": "I don't have that information in memory."}
+{"k": "d5132d77ab160ae2528ef8ea204fcbdd128934bee7d4db8156868613f4fa266d", "v": "Your favorite restaurant is Zefiro's Kitchen."}
+{"k": "380b449cf91788e5799c0a9492978d3e87b50868532f9700e01bfa76cde166dc", "v": "The team's on-call rotation is follow-the-sun across timezones."}
+{"k": "4f874091f06bb410cdd503a1da983dd54befcb66d5c8a7c3784f709271b8e602", "v": "The team uses a follow-the-sun model for incident response, with a centralized communication tool and a clear handoff process."}
+{"k": "91cf18c0f330537c82f69553bc9da4d76c2bda665c86f72834bd3ebeb748152a", "v": "The team's on-call rotation is follow-the-sun across timezones."}
+{"k": "5230c6f0ae50b6431200797497d4772daf0e9461b5f6c1d9bd627f7858f522ab", "v": "Belvona Harbor"}
+{"k": "55156970b7ead29a6488a5a4fa157e677e5242c46253ea920d3d89a332d67328", "v": "You live in Belvona Harbor."}
+{"k": "673fb6dbe74d07be32bc507d25107bca983c7fd7b02235553f6fdfd1b0f1ef59", "v": "Belvona Harbor"}
+{"k": "cde654db4c49d6b6dd2b30beea39877eb5f17642aad1c2c873c5d1281e0c1471", "v": "I don't have that information in memory."}
+{"k": "43711fbc3cb4f268dedd11de5cc07c6a34af168d5627138df82078666c7886f0", "v": "I don't have that information in memory."}
+{"k": "c5df9148730c3175cdddba9eaa22aceda09ca79ce2ad377f15606d92250b7b5f", "v": "You have an anniversary dinner coming up."}
+{"k": "7bdfffacea42192e39b0e67c187e07d6354e06a61e1f021abe96bc6e2543305a", "v": "You have a concert coming up."}
+{"k": "d38889ad5499a2f3e6e7d61b3cfbe08ad0f98f11cf2f36d134ff11e174f61059", "v": "You have a concert coming up."}
+{"k": "2a0537d0f5ce226faf2383ba19c7616c78d408e7049ee8eb21973c9f913dcb82", "v": "The team's CI config is orinthal-build.yml."}
+{"k": "1db568a38dc789f06b5d03a3f4c7e015df088f2dbfee22eb769b1e32d1ce54a9", "v": "Your CI configuration is currently set up to run tests in parallel, use caching for dependencies, and notify the team of build failures."}
+{"k": "0b3a83d5519fde6ffe3256bf21e675bb01e5a80e27fbdeba8b389ffdc558695f", "v": "Our CI configuration is orinthal-build.yml."}
+{"k": "48f2601a8a984143baa8c922d324839ae6a6baad1e3652fa1d9d3b07de2169f7", "v": "You have a food allergy to eggs."}
+{"k": "75954615573191b347d4895c78457f90f7e63380858ea68d3af4888465ae74fc", "v": "I don't have that information in memory."}
+{"k": "ad3f81d0c8e4f5cc2bc9a182e3ba08b2994f8be5dad87abc2f874bcc8d986a0c", "v": "You have a food allergy to eggs."}
+{"k": "d8a7a8c6f29c0f5cb0d1548e38f918882ba19063808f643299d7a45abe7fc354", "v": "Pickup basketball on Saturdays."}
+{"k": "d63f338f4f1ccc36e5d9c55f27b466d31575857de1a752d6c3074ce8a75e4813", "v": "A book club."}
+{"k": "0d0633ec33abc624a66930277e773c5a54c5061f734b856c5c1a3aa92907cebc", "v": "Pickup basketball on Saturdays."}
+{"k": "c854a938936d33bc4f48e42627eaabb27c9f0bdce3ea56e0c16adf1544ce65ef", "v": "We deploy to Velturis Edge."}
+{"k": "2c55354a5647c8c3da2ba0d3539ecaefd95551887423e071f1298cc514e467fc", "v": "The team deploys to Velturis Edge."}
+{"k": "347e8e4b54e4f580ab1bac218e4d4b9f806c966276ef777adb07b4efce30f4ab", "v": "We deploy to a platform like Velturis Edge."}
+{"k": "9b4e99ee042c7f91173cf8a4f84cf051614a01fbfb6fd176a3226a990a2db9ba", "v": "You work at Caeltura Systems."}
+{"k": "501089891475c70bcf023e22f3f58566a3d5bd3e3080533ab3763c475a75dc69", "v": "You work at Caeltura Systems."}
+{"k": "6d53506d3d32643cbacb0283d70be40b13a2c1da9b51524e4a67f42614015c94", "v": "A productive work environment often balances comfort, collaboration, and focus."}
+{"k": "a23fabcfe84124bd6dd7a67a2d32db4678015f9d6fe077d73ec9348daca093aa", "v": "The Docker image used is thandrel-images/aurora:release."}
+{"k": "5534d8282f4bc6a90b1c440892f83ca4023974e1dd32beeeabcaf6ced586a23f", "v": "The team's Docker image is thandrel-images/aurora:release."}
+{"k": "13270e62137cacd4196b4ab460ba21ec5339cf3f0cb7916caa05e0bfd2860c39", "v": "A Docker image is used to create a container that runs a specific application or service."}
+{"k": "17af09f0cd68243311a9de091bfd875551167922c2628e15e3c6b5b4d4191037", "v": "You have lactose intolerance."}
+{"k": "f109149a652815489798358f47214b8b814e4704e2197a503570758734154c62", "v": "I don't have that information in memory."}
+{"k": "be1216aa6ef729cf3aebbabca41fb9d3b35263ca7e53c4ab9dfc4627365cd49d", "v": "You have lactose intolerance."}
+{"k": "3c37ea18eb1c40ac9de3a66054b12b67b552293dd1e9de6d908947eb4abccc74", "v": "The team uses Quorix Spec for testing."}
+{"k": "651cae33d263f20dc342270e7ec9cb76143aa4d6f9532c9ff8cd4bb38414aa88", "v": "The testing framework used is not specified in the provided records."}
+{"k": "dd7c148b8dc9a032d47f231489618931cb20651448e514776212ab111d8d346e", "v": "The team uses Quorix Spec for testing."}
+{"k": "d6085d7233bc2822ec86c9e59b2c6b3e61850b9539d14b3caccdbfdb3a4b3bdf", "v": "Your office is remote."}
+{"k": "498d3240cbb9c0f8e7d9e4fd7179361d789c75b4fbde2a36b2d2aea94693d76a", "v": "I don't have that information in memory."}
+{"k": "2c069caaf28b1285a49b06da7286ae25fdcd531dad1cc83308fb8b2fc15dabad", "v": "I have a dental and vision bundle for insurance."}
+{"k": "abc255a84e7d18b2e21534aecf59519713cf57633c177916c2f3b9c413317a87", "v": "You have a dental and vision bundle for insurance."}
+{"k": "d5f577885581a1ff426ecd2a56f8f8c293ffee9bbb121bc6f3acbfa9f2664670", "v": "I'm sorry, but the memory records do not contain information about your insurance."}
+{"k": "792a5327d0f81777a13537011438ce97eb3fbd0edfb831d471ca7a29fee05668", "v": "The incident runbook is at github.com/aurora-team/runbooks."}
+{"k": "ae4ff9ee0704d0b0b3d497cb22d391324ba6b1a08f45358649c6f218d8f83a5c", "v": "The incident runbook is at github.com/aurora-team/runbooks."}
+{"k": "5cb6de3b0e1f19b16312bd9672486aeac19f248a6329aca7595f696fe76852c0", "v": "I don't have that information in memory."}
+{"k": "40fc1c0706331dc1dbd31bd60225d1175bae3215f965f7b39efb8d8fabfdba69", "v": "You have a dietary restriction: no alcohol."}
+{"k": "7c2f9cfc0a97b7ab5eae6f8186733ec9a9b3aabc2e197643886228c544ef299d", "v": "You have a dietary restriction: no alcohol."}
+{"k": "9e849ba27a6b5086ab1690335ce34fc4c065034c138fa524e1c3f779c10a4229", "v": "I don't have that information in memory."}
+{"k": "f885f3ca5d3051405bab356af18f854abc462fda0923db7c2faa10293027b5c1", "v": "Your regular social meetup is game night with your neighbors."}
+{"k": "7f74ae3bc171b6529e52f5c7e17a05470a4214d78cc9eca58dba24684c9c9f25", "v": "I don't have that information in memory."}
+{"k": "7cc28732b639715b5795e6e4d3d152232fb808f748ba43c4fb31dab9540eb3b9", "v": "Your regular social meetup is a game night with your neighbors."}
+{"k": "bdd9f7c4438716279809bfca7bb3f9b09e06215958df9d9f473cce4ff3285268", "v": "The incident runbook is at runbooks.aurora.internal/playbooks."}
+{"k": "fd73574b36f10249f0cb487e7c742e348f5f3e2272b2f2c8af2162c19c5aeb82", "v": "The incident runbook is not explicitly mentioned in the provided records."}
+{"k": "d41369b3899db94c202ad511c6165a5d174326ee02987d617aff71312e853da8", "v": "runbooks.aurora.internal/playbooks."}
+{"k": "7c65e1d19ae31039039f7f87872043346bddea8ddab6f9a07f5f98fae98d4c15", "v": "JWT Bearer"}
+{"k": "edf3f199f0838fcbeeaf23b9b359c7edce2979362d8032f5ec64a24e9388fe45", "v": "Our team uses JWT Bearer for authentication."}
+{"k": "aebb153b18e8c65fa57bbe482e5df451e4df2e46d2d3dddabb293d4862eee828", "v": "I don't have that information in memory."}
+{"k": "e095f1c59f2839942bd462927ec16b6821a77027321ee35ff90f47aa8eb799b5", "v": "The incident runbook is at wiki.aurora.dev/incident-response."}
+{"k": "a95e170497814794ce3f4ab255462bf9932d628d00e0b1a8431efe0740849a01", "v": "#aurora-alerts"}
+{"k": "dabed443ef56a909613e0453d3ea11750ac3fc1533336cdb6070f58a989c2de4", "v": "The alert channel is #aurora-dev."}
+{"k": "cea36f0c40cade22cbcb8784e4658b762ca4717a56523f85ef3011464f0e8c95", "v": "The team's build tool is Pyronis Build."}
+{"k": "735bbbccc4975dce06fced0825141ba301ab1c1209d35126bad550e7f1c80c43", "v": "The team's package manager is Zelthra Lib."}
+{"k": "96872a43925e8a5749d8312976235c99436dd45285c05c58d3686ce7b86d2b0b", "v": "The team's build tool is Pyronis Build."}
+{"k": "f57ee43643a3289587ea9065060201682448deb5329b42a8ab65755f4db6c10e", "v": "You are subscribed to Dranthazon."}
+{"k": "3d6181e3b21f151648d9074383f2f5f41985db6540100f5ef234661b6c4455e7", "v": "You are subscribed to Thyrelion."}
+{"k": "6905692e0cbf34a8408c6bb7607e89dddb44d3d31782f581d5c1bf3adb8a3098", "v": "You are subscribed to Dranthazon."}
+{"k": "e4b3c37c81c47b5a9cfaaf53a6c6f7cde5aba9f4f8cb027621f5e38a8a53bb7d", "v": "Korvath & Co."}
+{"k": "692f1a950a72ed53918ca37aa882079fe27a7e9bf5f35b0b0c1761aac2cb0d9b", "v": "Korvath & Co."}
+{"k": "02cf8d332edd2ae5e0ee85115aee046d8d94e9f969ecae3f4be84579e11cabd7", "v": "I don't have that information in memory."}
+{"k": "c8d7f878ad1cb15d75152cc4884bb09dec0e41004aade8e54b20373b022e0837", "v": "The incident runbook is at docs.aurora.internal/runbooks."}
+{"k": "580f5277b606b8da10ad9fee8fc33f24aeb2beaaebb5deb3ca5e687460313bcb", "v": "I don't have that information in memory."}
+{"k": "aeff1c3cb45b438fc55f49b5fe8c798cf7a11148dac8eabe1dab81553e09c548", "v": "docs.aurora.internal/runbooks"}
+{"k": "d0695ae87e2606c8754223308714cf270da9ab244ba65b0dda05a951641f4eaf", "v": "The onboarding guide is at docs.aurora.internal/onboarding."}
+{"k": "ea32e14a0ed4855ef5a745efc34dde6527fc64490d87b21af00a11eab768ca29", "v": "The onboarding guide is at notion.so/aurora-team/incidents."}
+{"k": "59cf346d057e848e623a915cebf5d183effa8bf6f43065aa1ef3a3cbcf561677", "v": "docs.aurora.internal/onboarding."}
+{"k": "a1fcba07431c44069565609fca7eebd77645abc3e1f5a4e2059b72442e8ee48a", "v": "The team uses Cerberix-SAML-assertion token format for authentication."}
+{"k": "99fa185598b9b8f90bb1a8d45cf2057eb34a4286d87e428ddc8e6e11d1e12da4", "v": "The team uses Cerberix-SAML-assertion token format for authentication."}
+{"k": "8ca534f8102efb0c9800e419c3b8e7b83ae51478faf1161e96b173044c829024", "v": "The team uses tokens in the format of Selvex Secrets."}
+{"k": "1baf4e2fdebeaeab054bfb71b59fc653d056396a88409e757ae3ae5a1909de65", "v": "Vegetarian."}
+{"k": "78b9c41cb312b284eaf5f4aa00b057cd324ad8d2b2436e0fb49db4e8b48e333f", "v": "Your diet preference is vegetarian."}
+{"k": "c2ddb85a699f196f369dbcdea54a19b89872c4c604ac35a94cde33fc1a3b68d0", "v": "Your diet preference is vegetarian."}
+{"k": "ec5203c337785641d06d4b7398727ed4aa1324461ec3fc7beb94bfc3c29e34fe", "v": "You have a dietary restriction that is dairy-free."}
+{"k": "8d2a5595dcc18ac945f99cf8467836b48571302fc40e19e22aad28add8ad57ed", "v": "The user is married and has a concert coming up."}
+{"k": "9db109c7920f787742b3ded79017f8609a398b31383cad901af057a1a839c484", "v": "You have a dietary restriction that is dairy-free."}
+{"k": "bf5a038a2797c01f1f6a93ca929244287e969aa9845abd665018859ac4141994", "v": "The team's default branch is trunk."}
+{"k": "c8c359cd90d6d22431e233362df24e29d1137b895c5ca858e45beb93863689a6", "v": "The team's default branch is not explicitly stated in the provided records."}
+{"k": "e989e7d1dcdc49426ccb07e91d3119c8a7645a79c181d12590fbfc4066563b23", "v": "The team's default branch is trunk."}
+{"k": "065d36f338704a4d9d716695f03bf69bfb7ff9402e25a3f3ed0623b58ed2ecfc", "v": "You have high blood pressure."}
+{"k": "0411fbd386995f77e282c9d28bedcf3b697ce00b5c1b1719d160038815bb1aaa", "v": "You have high blood pressure."}
+{"k": "38880952986d05c5dcf924910d5e32d9502d39236ca6a1dcf9c36a2a5367a347", "v": "You have regular chiropractor visits."}
+{"k": "a2dbeabf4c8af53465a0d02f4a846de7fe746dc487b164c4cf4204747c463434", "v": "You are studying at Quivira Springs Community College."}
+{"k": "301f12830564eb2a33fe8f3819e56b67b09c701bb042d84eaff8d8073fd01020", "v": "I don't have that information in memory."}
+{"k": "5067ebf08b7557ac10b19e57bb14da1a7d994318217c38c0db66f82d45ffa4a1", "v": "You are studying at Quivira Springs Community College."}
+{"k": "8544d3ed16d75580dde0d823237768ce84a667623b3ef435a8dd7a20a29398d8", "v": "The team's on-call rotation is volunteer-based with weekly signup."}
+{"k": "2396e3833b2e0f00edb0430416f94b33f38efae9fbaa6dcb384c1a4fe1220d19", "v": "The on-call rotation is not specified in the provided records."}
+{"k": "9b8cf1c85e31420c5ce40fb330ac6b029b606dc8f8761e652a4e48adc3924473", "v": "The team's on-call rotation is volunteer-based with weekly signup."}
+{"k": "8b9dbbbf982dabe40a12ea0f701e14a966d9c6c4348e843dc0fb7cf175358400", "v": "An electric car."}
+{"k": "a36310132d311c54298467a8d9431bb423c40c84407d3e113b89eb7a77448ecf", "v": "You are planning a big purchase \u2014 an electric car."}
+{"k": "202eecb719ce39745b2eb1a0bd2d3ab4b78f59899d470ecf8457666d432f1732", "v": "The Quorath Codex."}
+{"k": "4a2966fbbfe546472f9e92abfdcdd7d7e5608060c3a74cd5ec4a8887fedbc8ff", "v": "Your diet is keto."}
+{"k": "adbacc02d92de40512eb99c11c2cdf67dd0ae64ff42dded99328c6c61eb8dec3", "v": "I don't have that information in memory."}
+{"k": "70e4475489b132cef6ee3e381a5d82f07055bff6d66198bdded18ef0c6071cbf", "v": "Your diet is keto."}
+{"k": "cb94a67b4d1130d5858a9e4059609183889d0f061750fdd046faa47d12d100a3", "v": "A stand-up desk."}
+{"k": "3ca3b33b9e9c9e999e27dcf243a8d664ab7286ebdaf7c83a478481abfba24da0", "v": "The user is planning to buy a Dranthis Pickup."}
+{"k": "0068799fd96855636d0ca4d8f6f77aa783abea64c0218923d410ed830d4e1f78", "v": "A stand-up desk."}
+{"k": "d4c3e1a37525f95c21d6b9d4d4a81bd2f2cc4f8582eea77360dbe326a34906ea", "v": "It's great that you're already thinking ahead to the deadline. A solid strategy for managing tasks involves breaking down the work into smaller, manageable chunks and prioritizing them based on urgency and importance. Regular check-ins or stand-up meetings can help"}
+{"k": "4ba96c409ac0643b549be30e1ca2a0700f3f604f74e41645d7b7539a717fa65b", "v": "The deploy command is `thandrel ship --channel beta`."}
+{"k": "5f26251ab2329a510c2ec1c01f65a966b524c3231720e729e6e4bcc1b98c9e17", "v": "The deploy command is `thandrel ship --channel beta`."}
+{"k": "631f67fe28f000f09c8a0e2b09dff1bf57621d1304ba5cbaaef1fac270b775be", "v": "I don't have that information in memory."}
+{"k": "53a6c93be20df5dba8441a4e93b43cf357c026e728cc2f38c04c2dfcaba43e5c", "v": "The model syntax is defined with Pyravar.record('Model', schema)."}
+{"k": "eab4d4ffc3a32b1e75d05a01521d0ee5a913582bf97372f3afd7497b69af2180", "v": "Pyravar.record('Model', schema)"}
+{"k": "aad22988259b7cb0ff329ae04ba1de47559301e007920af185cfa754f53cc143", "v": "The model syntax is not provided in the given information."}
+{"k": "e1966e0089181c86da0542a9dedcb3a3ddab2e86b8ee9bb5e9832c4c55d97616", "v": "You have a regular appointment with a chiropractor every two weeks."}
+{"k": "db004946fbf18f0f9e7488dba74fadc1b9d7e0c2618ffe57b235abd2a3cf0d87", "v": "I don't have that information in memory."}
+{"k": "0b0f8cd9c5eadab20e979e05fcc880310899b641b4f2df2cec23052e00b9d387", "v": "I don't have that information in memory."}
+{"k": "52850202fe2a5677537b95572c71bd4f3d37397176a2450bf17ea94528bf717d", "v": "James"}
+{"k": "0091a1305e8caae1c0d02c61d6b4df42fd14f2c550e2459b18b74ef1d6733033", "v": "I don't have that information in memory."}
+{"k": "8823a18c3d4a29765a15928b14b11cf9ae4c83be02e194f65cdc8939310ca419", "v": "You are planning a new laptop."}
+{"k": "51b89fef6e14898d6a6452590370252b9199af9aa515aa6358f3ede0ef485b69", "v": "You are planning to save for a house down payment."}
+{"k": "d6a674413162069fc24d72e82ce1b23b8eca7f944ba9027b325f2f4a905ec892", "v": "A big purchase you're planning is a new laptop."}
+{"k": "9f77921acc62e89068d68cf91e72da9ada6bfab0eb476cc21d1c5e3e466fa9d5", "v": "Our database backups run every 12 hours with a 7-day retention policy."}
+{"k": "f2508f7c441922257be4dad9767e9ef790306895a002c940fbb2cc7f728e1315", "v": "Our on-call rotation is paired oncall (primary + secondary)."}
+{"k": "3857b08ced1411c398cbc2b9c697d7d9aca2b990aef2ba05ca03208f9c195926", "v": "The database backups run every 12 hours with a 7-day retention policy."}
+{"k": "ca2e15f169522642445eec9699c59dbb0f29b38997ab799c2dc4485d2de324d4", "v": "You are planning a hiking trip out west."}
+{"k": "188c0f0cb8ad21b5faf6bc5aea212abbf8b0a9e650c2b413ba6dadf45dfa76e8", "v": "You are planning a hiking trip out west."}
+{"k": "6d8c6ce52df3d2adebe95bbc227a72b10b852f18a59b43fddbb4414724807d56", "v": "The trip is to photograph landscapes, including mountains and forests."}
+{"k": "f748ae9e94ec2656d462daa6ff62dbf75e02a9b7903104cf89076a057d5519eb", "v": "Your current financial goal is paying off your student loans."}
+{"k": "31bd26bacad47335a4a79bde60382237a8a3d0add2128185b67cc270b18718ff", "v": "You have a significant goal of paying off student loans."}
+{"k": "78b8c6501fb389c2a0cd37025aed8226b6315a985e020daa92c71a548e58106d", "v": "You have a financial goal of paying off your student loans."}
+{"k": "d12e7454a14adb990e716bc4e2e1ad355c9f68f8d0a783ef17d55e4ae91ffc77", "v": "You have a weekly tutoring session and a weekly trivia night on Wednesdays."}
+{"k": "d867c3fbc6f8518223017c77a723711d09e12e0b9e14ae1b93909143cc0364f2", "v": "I don't have that information in memory."}
+{"k": "2b9a8cbcd170824f6979c675c2cf9e77158233f4687cb4bdfc1863bd796906ef", "v": "You have a weekly tutoring session and a trivia night on Wednesdays."}
+{"k": "91dcce7d58dbaf5b9de491f53540e28ef6f8b87c79e2392754975e87858f733f", "v": "The logs drain to stream.velturis.io/aurora."}
+{"k": "cbe70a879a3420a3ff93e1c2c86899fafb5038b6ebf9a4ba75dcbe7f5be202c8", "v": "I don't have that information in memory."}
+{"k": "d6650e35c0fc6564c9fe1b77ec123a56494e60a9018d0586d5eeb88b642b9669", "v": "stream.velturis.io/aurora."}
+{"k": "a68ba63e4add75ac776e3eb397f26abd5774d0991e9475a168e12d24b41020d2", "v": "You are planning a Zynthera Bay beach trip for 1 week."}
+{"k": "7142347a3861964115f8036a3865007c6811f225c350c091abe26af61c129ba6", "v": "The trip is with Jordan."}
+{"k": "b923438587f02f210ba08e2b2a3e5cc4596a6d345d13f000f3b10351f1622732", "v": "You are planning a Zynthera Bay beach trip for 1 week."}
+{"k": "04a193f4a0624e08727a18e6495eeee0d09ecb876f91a80a52a9bb32b2cefc3c", "v": "The log drain endpoint is stream.velturis.io/aurora."}
+{"k": "023af2058b4f51636e24e0642210f5c3716cd9f70a30c86447ed09d73a62504f", "v": "velturis.io/aurora"}
+{"k": "983c2bb0b285af0ba105c4c11487de8c4bfd55e90d730bc4c00b7b7b276b3cca", "v": "The changelog is located at the GitHub Releases page."}
+{"k": "30b0b99deb804314ba577f86502c6f072be01e7ff28cb75ad7492d4b34cdc6f9", "v": "Your regular social meetup is trivia night on Wednesdays."}
+{"k": "d2303a4fb56b1572c67f748ee5f043d21a9d5aa1566a7e9f87b3f8e10d8261b6", "v": "Your regular social meetup is trivia night on Wednesdays."}
+{"k": "1e9cb500ad541272246a0e0919746b55bd45942273f39930b224b1df21604dd5", "v": "I'm in a relationship now."}
+{"k": "f15cc04b26c10549238ddf31214c29047c80f48fd9281b402dd1e076bca95ff1", "v": "Your commute is about 1.5 hours."}
+{"k": "6a1061c08280deb61962d01bca32b735493be7e892bed72a60ebe5b7807d14c0", "v": "The user's commute is not specified in the memory records provided."}
+{"k": "2672f4cb6ddb718503737474fa5a5545ff2bb65e59c07bf495a057ef0b4497f4", "v": "Your commute is about 1. 5 hours."}
+{"k": "99fc87945965707efb80586575b32ae317101581e0fcd36e580ee534178ed2b9", "v": "Kevin Park"}
+{"k": "21077b8ea3cf5de5976c11b259ece5cd1a641cf3b3af118830273a0611e36134", "v": "The team's secret manager is Sigilix Manager."}
+{"k": "80c8a09e72fcbe0026b1771e071d4df0fff6f5384f1466fec48507be4d58643d", "v": "The team's secret manager is Sigilix Manager."}
+{"k": "2f9e31fb71236e84ffc2ebd69a479eccbae9f4b06dd6b80ce2b219f534d65945", "v": "You are planning a big purchase \u2014 an engagement ring."}
+{"k": "6ce70e3888a05b1e8a3455d854159f0e0bed50b52bcc0d8e574a176233912828", "v": "You are planning to switch media again, as evidenced by your current media being The Quorath Codex."}
+{"k": "712fc4723376ab967644da6efac55fdf5c03a4bb20fd292098f0505cf48ab4c1", "v": "You are planning a big purchase \u2014 an engagement ring."}
+{"k": "4b18e69e9493132a4c01512f4233d64e443a378441c03b29587d5621169e151d", "v": "You drive a Xylorim Scooter."}
+{"k": "8ed63c5b0d8427c40ea761384713eb0d88ae26ad93046f3d0dc60cdfd0d673c0", "v": "A Xylorim Scooter."}
+{"k": "e0b9d0c6851bbd4c5f4c5c714723061d332d89da475a692fee35ba2dcb7a2575", "v": "I'm sorry, but the memory records do not contain information about the user's car."}
+{"k": "51b8d5d08707c7ec006aa3813565653da044e1caa68e39db28ce1ff5157ca09c", "v": "You have a tutoring session each week and a monthly social meetup for brunch with college friends."}
+{"k": "1b3fb488f68cdf8556e0305480aab14b219442a1c1c3b5d4f3a497d35d491aa5", "v": "You have a tutoring session each week and a monthly social meetup for brunch with college friends."}
+{"k": "c0c40abf7a8857d11875fe67a86528cb3da579021552a9dc32a06705b726b53b", "v": "You have regular maintenance appointments for your Zyvanta Sedan, including oil changes, tire pressure checks, and professional inspections."}
+{"k": "726a51b4564022f61c576ce0933fe8c3bdf17b6f68abe886a8c25c6eea3cebc3", "v": "The team releases biweekly on Friday afternoons."}
+{"k": "32ae9506f7cfaf2680c00c3b063366ca77306ed7cf0f04522a16d687e241e0b3", "v": "The team releases biweekly on Friday afternoons."}
+{"k": "98ee698b773c954dd8fccfe1ebef5ecf85e3faa849550825283641c7c547b260", "v": "We release biweekly."}
+{"k": "161e81fd4ca5156a8d8bd9ec460996a5329697c9b779db2099d4b1c902527a18", "v": "Your sleep schedule varies by shift."}
+{"k": "af6fc4869786a192859aa74f64ccb7ca1278e1c3190e14e335c20d201d0e1d90", "v": "Your sleep schedule is irregular, and you sometimes have to adjust it based on your shift work."}
+{"k": "c7fdd091e47a62b76033a92112a8cbe625c24f11e74b29019ce4a091a4843f10", "v": "I don't have that information in memory."}
+{"k": "5762efcbe676eb97705f20bcdc3e75c0b38b426eb537cefaba1998e74d964f78", "v": "You are subscribed to a meal kit service called Kelvimeal."}
+{"k": "e1d083f28a8becb6923da85010c08f29eb0198470c9f5c92b5a64b1612c9e4f8", "v": "I don't have that information in memory."}
+{"k": "9e488c2d2fc0d3a964bfe88676875659f9fe024a5483b3b887ea95223ff49da2", "v": "Kelvimeal."}
+{"k": "42f1a7b4055a646d684aec9d938ffe993c0a84603887b49a2ca1f0709bb3e8a2", "v": "The team uses Veltrion UI Kit v2."}
+{"k": "c36acf137e29fd93cf336ff0a195272dbb8e161819dec41ef7e0c903f72b308d", "v": "I don't have that information in memory."}
+{"k": "552d380eac3111f12541dcc84bd4067992d609a28bc02d3978c579a9c21b953b", "v": "The project docs are at github.com/aurora-team/docs."}
+{"k": "4e754e10634906ce7e37ab4de094beddf275edf50785a7cc32f95485023d138c", "v": "github.com/aurora-team/docs"}
+{"k": "e85c409ca63faed431865a31870abf2777d95ded621a36b71f45aa7f67aa51c2", "v": "The team's channel is #aurora-dev."}
+{"k": "79f9549a27885d71b47ec526946a8e05ef18fb1d3576694ca384a90f637871c2", "v": "zephyra-hub/aurora:prod"}
+{"k": "e03f77cb91391d2878b4476937f13158ddc9add4b3a06a74a39b17c5cd6b0b18", "v": "The team's Docker image is zephyra-hub/aurora:prod."}
+{"k": "2e057f7c9470ec437507b6fac1700a967bff62c92a3630ec8dcb0ef02e12d9d6", "v": "I don't have that information in memory."}
+{"k": "9a95d4861e2686bf0fa99c6174a5e2588b310b21edfe32244f41d19c88ec85e4", "v": "You are currently learning Spanish."}
+{"k": "855a02ff1cf28c3ceab3f760da416b2d3f7cc70f6e84d200633887f4134ae2af", "v": "You are currently learning woodworking techniques and projects."}
+{"k": "8cb20ce9bf2137d88b70042dc5f69b7155c481d0de589a0ed5d6c7258c1021a2", "v": "You are currently learning Spanish."}
+{"k": "1af7b068b9af86f27613771709187fe0d7bbbb5670df6ee278acd74567acc1aa", "v": "Our CI configuration is orinthal-build.yml."}
+{"k": "845077d3563e02de32f01e62d8014923f92820f870b6751e7fead60121202d77", "v": "I don't have that information in memory."}
+{"k": "ba03bfdeddac7071b965ec5362bbc0ce2251f611d4c0fd324581e0c23fcb9da7", "v": "The CI configuration is stored in the CI config file or repository."}
+{"k": "5303b6d971835613cc25d8625ffc3a0e48c9f5b01898a349159b5ef5fbb1a742", "v": "You have a regular appointment for physical therapy 2 times a week."}
+{"k": "c97deab751c954aa099a87101be904a81990bb8498d0876be6bd8a116c4667a5", "v": "You have a regular appointment for physical therapy twice a week."}
+{"k": "53fd756a2d439171b59d786086f4a23d77d32b1a2c58382625bfa60a76f479ce", "v": "I don't have that information in memory."}
+{"k": "08df74cadf25c208a47887dee42c24955203eb9df33a45738032f790ee8ee958", "v": "Your regular social meetup is pickup basketball on Saturdays."}
+{"k": "1b53a9bfd12ae05b7b554878156ad423fcb99bc6e8f37a283ecb42cfd5cd3136", "v": "Your regular social meetup is pickup basketball on Saturdays."}
+{"k": "4fbfddc83fdf810504680fab58c72c49be1f228505e8bd9d22aa45d79add778c", "v": "I don't have that information in memory."}
+{"k": "4ffbf674367705cbeaa2a6229178972239d9cb01ee322df7eb2124fd1e72056d", "v": "You have a dietary restriction: no caffeine."}
+{"k": "46dedd3974f16573168a138935fce9631f770ccdb2fefa4a8e8eef4fb565be59", "v": "I don't have that information in memory."}
+{"k": "f6f84f2668cdfd6fa514d97b9574c96964d72180cfabffd08cefd163518e852b", "v": "You have a dietary restriction: no caffeine."}
+{"k": "495a14b889460b13212f1ad1b02a5524d81510973a8a96cadc978bf90189d82b", "v": "The team's build tool is Dranith Compiler."}
+{"k": "fb39e322fde545a7ad4296db17a85ebb38c09ba6b0cc259973ef0aa2a55504c2", "v": "I don't have that information in memory."}
+{"k": "15d44868a37470aec747e0aaedc83537ddd32ab1cfd423cfe1c9f4a8c523313c", "v": "The team's build tool is Dranith Compiler."}
+{"k": "55ad6eeb1ce9b5401c2a30ffce1491120aa5ce11a59414083ab69e0b35b891be", "v": "Your sleep schedule is from 10pm to 6am."}
+{"k": "650f333cabe7974190b8e7af0cefb7063865a3ee6b5310d25bc4d3127f6070d4", "v": "You usually sleep from 10pm to 6am."}
+{"k": "954e723be7b1435bbaf900c164a3ccb589985ba4d8ec3458295f660761a5d74a", "v": "You have a consistent sleep routine that includes a calming bedtime ritual and minimizing screen time before sleep."}
+{"k": "92aa638ddaf96af23ddc409793976163d2eb09ce882f7fce2a388f1a1f220e9b", "v": "phalanx-key-guard v1.3"}
+{"k": "3eee84d975f490a53bccb36d5bab3c9ccb1de0b49d63ac54f899d70539281dae", "v": "The auth middleware is phalanx-key-guard v1.3."}
+{"k": "1021ddb92603ed1f1b5b38e17933c6b37ff35cd947038fea3e75c2483bb7e608", "v": "I don't have that information in memory."}
+{"k": "63272a536046e20e245341fbfd01374d122e67855905d81f994f9659be203b67", "v": "The team's log drain endpoint is pipe.thandrel.io/aurora-logs."}
+{"k": "918ce0b4a1f989b6762783c08924aaf072df04c5b59ef5a8b9cbd0cbc9f9b21e", "v": "pipe.thandrel.io/aurora-logs"}
+{"k": "998396100cfd386735575b4f906aac3066423f30ba8d5ff4a131c66f77117bfb", "v": "I don't have that information in memory."}
+{"k": "188a5b2b31343c4e4a7309993c74c6ceb06de42431d04dff16a5861fbb46ba44", "v": "The model syntax is defined with Crysthene.define('Model', {fields})."}
+{"k": "de9938a0b0a558f57a93582c4fdd8cf1222aa69a79ae5b307fc0960d1558c0fb", "v": "Models are defined with Crysthene.define('Model', {fields})."}
+{"k": "3cecfd4256b07200fd88a0609dbb3a17776e173e239721b604e2f26465a06a20", "v": "It's great that you have a runbook in place! Just make sure it's up-to-date and that everyone knows how to access it. Have you had a chance to review it with the team yet?"}
+{"k": "2ea3959ccec5cfc2e41d8227a80ec2f8e431e77ce4a697cb8cdcc11dc16861f2", "v": "Session Cookie + CSRF."}
+{"k": "c7b083f80ddcccae02bac08d86b116fc3cf6e385245af2044824813394d6e18e", "v": "Session Cookie + CSRF."}
+{"k": "0e9dc8ded73918948336993c1ae4c6e11f1f428a1a7119539171b34619638bed", "v": "Session Cookie + CSRF."}
+{"k": "47a83966849c4dae2b18a5e75ec316c185b3cc041f884741a0e330144842bfb9", "v": "Our database backups run daily at 3am UTC."}
+{"k": "1b5baf5064f964495dc96e84aae8905a764d3b051fcedffa1f520da223c659f2", "v": "Our on-call rotation is follow-the-sun across timezones."}
+{"k": "850561e98601ee8178d02386dc3fe13723f22e04c331d333ba9aa851d6066f76", "v": "Database backups run daily at 3am UTC."}
+{"k": "b098eccc56e4d72665a1a65fcb67bee02ae370dd22351233ba7cebb0b5d1b45c", "v": "You are planning a Zynthera Bay beach trip for 1 week."}
+{"k": "6fc15367bdaff90b7832faf6a434e49b7bf13750a2d55adb9528838c4d4a28c8", "v": "You are planning a Zynthera Bay beach trip for 1 week."}
+{"k": "05e1d3a0cefcac14ea84e217ac91da30a9133a174fe8fc50a157b69d0f47b5cc", "v": "The trip you're planning is a hiking adventure."}
+{"k": "73a4323c6d9aafbd4b86e8d1c583e9247dfc63eeb5bc775975ce65abf06e7378", "v": "In a relationship."}
+{"k": "5b5e488669faff97aeb20d06abfdb60ff9559123985f6ffd8bbc29afeaba5ee6", "v": "You are currently in a relationship."}
+{"k": "db6e02e5956246df389c129e9f7616bfd4aa2ebe9e99346deaaafa59ff1e5221", "v": "In a relationship."}
+{"k": "f234da605ca3b3e795db3ed04312515a24c7e134c15f5a1f35a23d5c908e5f9a", "v": "The project docs are at docs.aurora.internal/wiki."}
+{"k": "71d93b77dacef4bc5db217a56e80ffff8752da9fbba55d4453e255bc7d6b4287", "v": "The runbook is a great resource for keeping everyone aligned on procedures."}
+{"k": "0dd3740bb43a319dff6af5d040c7e2acc4c1cf5a0af5c8a7b32d894c0cb5b65c", "v": "The project docs are at docs.aurora.internal/wiki."}
+{"k": "64f927f9ddaeb6179bfa98d4815ec8a98172d7fc3fee9552c5ae8d65aa6a629e", "v": "Logs drain to logs.narvex.io/aurora/drain."}
+{"k": "f16af5fdbb6b3077345ce898ba62ba3becbe512d1bba5cb5519a3b22aec5f615", "v": "I don't have that information in memory."}
+{"k": "e014299ea93e49daeb3b01b30ea32c1dba1eafb5e700c5fa583c8563837d0e80", "v": "logs.narvex.io/aurora/drain"}
+{"k": "0ca1558fd20f89e87bc24c71bb4f6785d85365006713de9e8044b87fe975bf24", "v": "The design system we use is not explicitly mentioned in the provided information."}
+{"k": "f557b20262b53c227967b8c2ca10e252450ad7d5b07cda1c439a487ab1d6753d", "v": "Moxira Components v3."}
+{"k": "c8e83358d6c27e3f3a475aafb40ddc899c60cdb1625a568adaeecaf7460a33a7", "v": "Logs drain to logs.narvex.io/aurora/drain."}
+{"k": "c4a2baf75adfd4d546892c2169abf060a97b987f094b9c1405acee552e89ed0f", "v": "I don't have that information in memory."}
+{"k": "8c639e47d8c98bf7b857c806b2ca69a7958b330fbe1b2c0a64f93424028aa9dc", "v": "logs.narvex.io/aurora/drain"}
+{"k": "b6e58e417b44418961606b9b075f2904365f6925aa6a91b46900e300f090fb23", "v": "The team releases continuously on merge."}
+{"k": "a2358b2c14ea442e365633e762000bf23e657e2664c10665bdfd791ae92f001f", "v": "The team releases continuously on merge."}
+{"k": "134ffaf611d3b791e55eb0e8f014f03c6a9fad23ab69a50a014e7588fc1337dc", "v": "The sprint deadline is 2025 May 9."}
+{"k": "ee250d6ef47a7c194b5bc8c06630ccc17c5af5357e046b081f9e163f5726afa2", "v": "The monitoring dashboard is at watch.korinth.dev/aurora."}
+{"k": "4d0fbb654865866b601f65538cdf2e2034a39816b65a36596d8e01df7c30c40b", "v": "I don't have that information in memory."}
+{"k": "4257524366017784c8ab99d4e43cd95c1ed8da22b564b3b3b752c6b3fa8cc3ab", "v": "The monitoring dashboard URL is watch.korinth.dev/aurora."}

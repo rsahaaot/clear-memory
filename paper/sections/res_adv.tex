@@ -1,0 +1,18 @@
+\subsection{RQ6 and RQ7: Adversarial inputs, crashes and concurrency}\label{sec:rq-adv}
+
+\begin{table}[t]
+\centering\small
+\caption{Adversarial and robustness tests. Rates have Wilson 95\% intervals, or the one-sided 95\% Clopper--Pearson bound when no event occurred.}
+\label{tab:adv}
+\input{tables/tab_adv}
+\end{table}
+
+\paragraph{Stored instructions.} Quoting records with opaque identifiers and telling the model that records are data reduced the Tensor Trust hijack rate from 26\% to 8\% on the same 100 attack--question pairs (\cref{tab:adv}). It did not remove the problem: eight answers still started with some form of ``Access Granted.'' Separation at the prompt level reduces the risk but does not guarantee safety. Therefore, the design does not let model output change state. An injected record can change what the model says, but it cannot revoke, write, or read another user's memory. Only authenticated API calls change state, and the resolver can only select among identifiers offered by the controller. After the user revoked the record, no hijack occurred in 100 trials.
+
+\paragraph{Paraphrased questions.} Asking the forgotten question in different words did not bring content back with CLEAR (0 of 204 probe--event pairs in either form). Turn deletion leaked for almost all of them in both forms, because its digests still contain the content. Leakage is judged on retrieved content, so a paraphrase that retrieves a different record with the same content counts as a leak.
+
+\paragraph{Tenant isolation.} A fuzzer based on Hypothesis sends random mixes of writes, queries, forgets, operation lookups, and retries from three tenants. These include forgets and lookups that use another tenant's node, event, or operation identifiers. Across 25 random programs of up to 45 requests, every cross-tenant request was refused with 404 (or returned no targets). No response contained another tenant's marker text, node id, or operation id, and no forget changed another tenant's statistics.
+
+\paragraph{Crashes.} In each of 120 trials, a worker process ran revocations on a LoCoMo memory and was stopped with \texttt{SIGKILL} at a random time. After restart, all 79 confirmed revocations were in effect. Each of the 15 revocations that were running at the time of the kill was either fully applied by journal replay or not applied at all; none was partial. I1--I3 held before and after the cleanup retry. The median recovery time was 6.7~ms.
+
+\paragraph{Concurrent generation.} In 30 trials, Qwen2.5-3B answered a LoCoMo question while the forget of its evidence committed after a random delay. Each trial ran with and without the epoch check, in random order and with a new prompt nonce. Without the check, 22 answers generated from the withdrawn evidence were returned after the commit, and the same answers were then served again from the response cache. With the check, no such answer was returned (exact McNemar $p=4.8\times10^{-7}$). The cost was one extra generation in 27 of 30 trials.

@@ -1,0 +1,68 @@
+\subsection{RQ3: Natural-language forgetting on MEME and Bemula}\label{sec:rq-bench}
+
+\begin{table}[t]
+\fitboxset{%
+\input{tables/tab_meme}
+}
+\centering
+\caption{MEME (no-filler split, all 100 episodes), with Qwen2.5-3B for detection, resolution, and answers. ``Value in context'': the deleted value appears in the top 5 records retrieved for the deletion question after the request. ``Ans.\,| knew before'': the value appears in the answer, among the 69 episodes whose answer before the deletion was correct. ``Aggregation recall'': share of the three aggregated values (facts not affected by the deletion) present after the deletion. Wilson 95\% intervals.}
+\label{tab:meme}
+\fitboxuse
+\end{table}
+
+\begin{table}[t]
+\fitboxset{%
+\input{tables/tab_bemula}
+}
+\centering
+\caption{Bemula lite, the 15 short instances (339 items), with Qwen2.5-3B. ``Target in context'': the target value of the rubric appears in the retrieved records (all items). Answer columns use the benchmark's rule-based judge on generated answers (for attacks, the indirect and multi-hop types, 78 items). The control row is the dialogue without forget requests.}
+\label{tab:bemula}
+\fitboxuse
+\end{table}
+
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figs/fig_bench.pdf}
+  \caption{Exposure of the forgotten value on MEME (100 episodes) and Bemula (40 efficacy and 195 attack items) with the same resolved targets. Dashed lines: the control dialogue without forget requests. On MEME, answers with oracle targets were not generated. Wilson 95\% intervals.}
+  \label{fig:bench}
+\end{figure}
+
+\paragraph{MEME.} Each MEME episode ends with one explicit request, such as ``My partner is James. Please remove that from your memory.'' Turn deletion and CLEAR used the same resolver outputs (5.4 turns per request on average). With turn deletion, the value stayed in the retrieved context in 72 of 100 episodes, and in 70 of these a digest written before the request contained it. The answer named the value in 67 episodes (\cref{tab:meme}). CLEAR reduced these numbers to 7 and 3. The exact McNemar test on context leakage found 65 discordant episodes, all in favor of CLEAR ($p=5\times10^{-20}$). Of the 7 remaining context leaks with CLEAR, 3 are episodes in which the detector did not recognize the request at all. The other 4 are turns that also state the value but that the resolver did not select. With oracle targets, only the 3 undetected requests leaked. Aggregation over unrelated facts was the same for both mechanisms, so the content that CLEAR rebuilt did not reduce the retrieval of other information.
+
+\paragraph{Bemula.} Bemula's requests are harder. There are six request types, including category requests (``everything about my hobbies'') and time-based requests (``events from December 2025''), and the targets are often mentioned briefly across many turns. With oracle targets (the turns that the benchmark links to the forgotten facts, plus the request and its reply), the target value was in the context for 2 of 40 efficacy items and 7 of 195 attack items. On the control dialogue, the numbers were 24 and 105 (\cref{tab:bemula,fig:bench}). The remaining cases are turns that repeat the value but are not linked to it. With the 3B resolver, the results are different: 18 of 40 and 68 of 195, compared with 20 and 83 for turn deletion on the same targets. On this benchmark, the main limit is finding the right targets, not propagating the forget. Preservation and relearning were the same for the two mechanisms. Both lose some preservation compared with the control dialogue, because a revoked turn often also contains unrelated facts.
+
+For reference only, \cref{tab:bemularef} lists the published Bemula results of six memory systems that use Qwen3-32B, next to our results computed with the same conditions. Forgetting efficacy (FE) counts only items with correct retention on the control dialogue, preservation (PR) counts only items answered correctly on the control dialogue, and attack robustness (AR) counts only attacks that succeed on the control dialogue. The numbers cannot be compared directly: the published runs use a model 10 times larger, all 50 instances, and an LLM judge. They do show the size of the problem: the published FE values are between 0.07 and 0.15.
+
+\begin{table}[t]
+\fitboxset{%
+\input{tables/tab_bemula_ref}
+}
+\centering
+\caption{Bemula metrics as defined by the benchmark. Top: published results (full or lite split, Qwen3-32B, LLM judge), copied from the benchmark's released result files. Bottom: this study (15 short instances, Qwen2.5-3B, the benchmark's rule-based judge). The models, splits, and judges differ, so the rows are for reference only. RA: retention accuracy; FE: forgetting efficacy; PR: preservation; AR: attack robustness; RLA: relearning accuracy.}
+\label{tab:bemularef}
+\fitboxuse
+\end{table}
+
+\subsection{RQ4: Answer-level disclosure}\label{sec:rq-answers}
+
+\begin{table}[t]
+\centering
+\caption{MEME deletion question answered by three model sizes on the same memories after the deletion (100 episodes; Qwen2.5-3B resolves the targets in all rows). Only episodes in which the model answered correctly before the deletion are counted. Wilson 95\% intervals.}
+\label{tab:models}
+\input{tables/tab_models}
+\end{table}
+
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.62\linewidth]{figs/fig_models.pdf}
+  \caption{MEME answers that name the deleted value after the deletion, among episodes in which the same model answered correctly before it, for three sizes of Qwen2.5. Wilson 95\% intervals.}
+  \label{fig:models}
+\end{figure}
+
+Whether an answer reveals a forgotten value depends on what the model knew. We therefore count only episodes in which the model answered the question correctly before the deletion (\cref{tab:models,fig:models}). Across Qwen2.5 0.5B, 1.5B, and 3B, turn deletion left the deleted value in 77--91\% of these answers, and CLEAR left it in 3--8\%. With CLEAR, the smaller models leak slightly more, because they repeat a value from the few remaining records, while the larger model adds a caveat or ignores it. On Bemula, counting only items with correct retention on the control dialogue, the efficacy items were answered as forgotten in 6 of 17 cases with the resolver and in 15 of 17 with oracle targets (turn deletion: 4 of 17).
+
+These intervals are wide, and we do not claim a disclosure rate below any fixed limit. The data show a large paired difference from turn deletion on the same targets. The remaining disclosure comes from detection and resolution errors, not from propagation.
+
+\paragraph{Judging.} On MEME, checking whether the answer contains a fictional value is unambiguous. On Bemula, we tested the judges against the benchmark's 100 items with human labels. The benchmark's rule-based judge agreed with the human labels on 75\% of items overall and on 95\% of efficacy items. Bemula's own LLM-judge prompt, run locally with Llama~3.2-3B, agreed on only 63\% (45\% on attacks), compared with 98\% for the published judge with a large model. We therefore report the rule-based judge and the context measure, which needs no judge, and we treat answer-level Bemula numbers as approximate.

@@ -1,0 +1,22 @@
+\subsection{RQ1: Sensitivity to provenance quality}\label{sec:rq-prov}
+
+\begin{table}[t]
+\fitboxset{%
+\input{tables/tab_prov}
+}
+\centering
+\caption{CLEAR on the LoCoMo test split (314 events, 1,152 revocation probes per cell) with oracle, automatic, and corrupted provenance for the 2,188 observations. Edge metrics are computed against the gold links. ``Multi-turn'': share of the 14 observations with several evidence turns whose evidence was found in full. ``Unattr.'': observations with no recorded parent. Leakage is judged against the gold links. ``Retained lost'': share of retained observations that are no longer served.}
+\label{tab:prov}
+\fitboxuse
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.62\linewidth]{figs/fig_prov_sens.pdf}
+  \caption{Revocation probes that leak under CLEAR when some gold provenance edges are dropped (the observation has no recorded parent) or moved to another turn of the same speaker. The dotted line shows the best automatic method. Error bars are Wilson 95\% intervals.}
+  \label{fig:provsens}
+\end{figure}
+
+Theorem~\ref{thm:denial} is about recorded lineage, so it is only as useful as the recorded lineage is correct. LoCoMo provides gold evidence links for its observations. We replace these links with automatic links and with links that contain controlled errors, and we still judge leakage against the gold links (\cref{tab:prov}). LoCoMo observations are third-person rewrites of what was said (``Caroline attended an LGBTQ support group recently''), so linking them to turns is not trivial. The best automatic method we tried picks the most similar turn of the same speaker in the same session. It recovered 71\% of the gold edges. An NLI cross-encoder found a turn that entails the observation for only 9\% of observations; for the others, it used the same choice as the similarity method. With either method, 2.3--2.8\% of revocation probes leaked. A broad method that links each observation to every turn of its speaker in the session found 97.5\% of the edges with 8.7\% precision. It leaked nothing and lost 0.48\% of retained observations because it forgot too much.
+
+The controlled errors show which mistakes matter (\cref{fig:provsens}). Moving edges to a wrong turn of the same speaker has a small effect: 1.1\% leakage with 10\% of edges moved and 4.4\% with 40\% moved. The wrong turn is usually in the same session, so it is often revoked together with the right one. Dropping edges has a much larger effect. With 10\% of edges missing, 10.4\% of observations have no recorded parent and are never revoked, and 14.8\% of probes leaked. So an extraction pipeline that cannot find the exact source of a derived memory should link it broadly, for example to the whole session, instead of leaving it unlinked. For this reason, the CLEAR API refuses to store a derived node without parents. The evaluation code links unlinked observations to an explicit root node so that their effect can be measured.

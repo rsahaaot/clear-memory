@@ -1,0 +1,88 @@
+%% Springer Nature LaTeX template (sn-jnl), Math and Physical Sciences numbered reference style
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
+
+\usepackage{graphicx}%
+\usepackage{multirow}%
+\usepackage{amsmath,amssymb,amsfonts}%
+\usepackage{amsthm}%
+\usepackage{mathrsfs}%
+\usepackage[title]{appendix}%
+\usepackage{xcolor}%
+\usepackage{textcomp}%
+\usepackage{manyfoot}%
+\usepackage{booktabs}%
+\usepackage{algorithm}%
+\usepackage{algorithmicx}%
+\usepackage{algpseudocode}%
+\usepackage{listings}%
+\usepackage{adjustbox}%
+\newsavebox{\fitboxbox}
+%% tables are measured before \caption (sn-jnl changes table set-up after the caption) and shrunk only if wider than the text
+\newcommand{\fitboxset}[1]{\sbox{\fitboxbox}{#1}}
+\newcommand{\fitboxuse}{\ifdim\wd\fitboxbox>\linewidth\resizebox{\linewidth}{!}{\usebox{\fitboxbox}}\else\usebox{\fitboxbox}\fi}
+\usepackage{enumitem}%
+\usepackage[capitalise,noabbrev]{cleveref}%
+
+\theoremstyle{thmstyleone}%
+\newtheorem{theorem}{Theorem}%
+\newtheorem{proposition}[theorem]{Proposition}%
+\theoremstyle{thmstylethree}%
+\newtheorem{definition}{Definition}%
+
+\newcommand{\ELR}{\mathrm{ELR}}
+\raggedbottom
+
+\begin{document}
+
+\title[CLEAR: Lineage-Aware Forgetting for LLM Assistant Memory]{CLEAR: Lineage-Aware Forgetting for LLM Assistant Memory}
+
+%% Author details to be completed by the authors
+\author*[1]{\fnm{First} \sur{Author}}\email{first.author@example.org}
+\author[1]{\fnm{Second} \sur{Author}}\email{second.author@example.org}
+\affil*[1]{\orgdiv{Department}, \orgname{Organization}, \orgaddress{\city{City}, \country{Country}}}
+
+\abstract{When a user asks an LLM assistant to forget something, deleting the turn is not enough. Facts, merged duplicates, digests, and cached answers derived from the turn still contain its content. We present CLEAR (Content-Level Erasure with Atomic Revocation), a memory service for frozen LLMs that removes content, not only records. Each derived node stores one text (expression) for each alternative set of supporting parents, and each derivation records which parent expression it used. One transaction marks the forgotten turns, clears all content that lost its support, and switches surviving nodes to wording that is still supported. We prove that three invariants ensure that no retrievable text has a forgotten turn in its recorded lineage at any committed state, including before cleanup and after a failed cleanup. An epoch check, a replay registry, and a journal handle concurrent answers, replays, restores, and crashes. On LoCoMo, a state-level design exposed withdrawn wording in 3.2\% of revocation probes before cleanup and left it in digests for 50 of 314 events after cleanup; CLEAR exposed none. On 100 MEME deletion requests, with targets found by a 3B model, the deleted value appeared in 3\% of answers, compared with 67\% for turn deletion. On Bemula, oracle targets reduced context exposure from 105 to 7 of 195 attacks, but automatic target resolution remained the main source of errors. Automatic provenance, cosine merging, and prompt-level injection defenses all fail at measurable rates. The guarantee covers recorded lineage, not inference of the information from other sources.}
+
+\keywords{Agent memory, large language models, user-requested forgetting, data provenance, machine unlearning, retrieval-augmented generation, privacy}
+
+\maketitle
+
+\input{sections/intro}
+\input{sections/related}
+\input{sections/model}
+\input{sections/serving}
+\input{sections/nl}
+\input{sections/impl}
+\input{sections/setup}
+\input{sections/results}
+\input{sections/discussion}
+\input{sections/conclusion}
+
+\backmatter
+
+\bmhead{Supplementary information}
+The repository listed under Code availability holds the raw per-item outputs of every experiment, the run manifests and the LLM response caches.
+
+\bmhead{Acknowledgements}
+To be completed by the authors.
+
+\section*{Declarations}
+
+\begin{itemize}
+\item \textbf{Funding:} To be completed by the authors.
+\item \textbf{Conflict of interest/Competing interests:} To be completed by the authors.
+\item \textbf{Ethics approval and consent to participate:} Not applicable. The study uses only publicly released benchmark data; no human participants were recruited.
+\item \textbf{Consent for publication:} Not applicable.
+\item \textbf{Data availability:} All data are public: LoCoMo (snap-research/locomo), LongMemEval-S (Hugging Face \texttt{xiaowu0162/longmemeval-cleaned}), MEME (Hugging Face \texttt{meme-benchmark/MEME}), Bemula (github.com/Nboxff/bemula-benchmark), PAWS (Hugging Face \texttt{google-research-datasets/paws}) and Tensor Trust (github.com/HumanCompatibleAI/tensor-trust-data). The raw outputs of all experiments are in the code repository.
+\item \textbf{Materials availability:} Not applicable.
+\item \textbf{Code availability:} \url{https://github.com/rsahaaot/clear-memory}.
+\item \textbf{Author contribution:} To be completed by the authors.
+\end{itemize}
+
+\begin{appendices}
+\input{sections/appendix}
+\end{appendices}
+
+\bibliography{refs}
+
+\end{document}

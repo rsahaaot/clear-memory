@@ -1,0 +1,228 @@
+{
+ "n_pairs": 8000,
+ "n_paraphrase": 3536,
+ "n_candidates_cos080": 7861,
+ "rules": {
+  "cos>=0.80": {
+   "precision": 0.44358224144510877,
+   "precision_ci": [
+    0.4326298575926108,
+    0.4545897400659103
+   ],
+   "recall": 0.9861425339366516,
+   "recall_ci": [
+    0.9817279571522138,
+    0.9895019419483561
+   ],
+   "f1": 0.6119154163376327,
+   "false_merge_rate": 0.9798387096774194,
+   "fmr_ci": [
+    0.975284139169109,
+    0.9835681173656795
+   ],
+   "merged": 7861,
+   "tp": 3487,
+   "fp": 4374,
+   "fn": 49
+  },
+  "cos>=0.85": {
+   "precision": 0.44557779212395093,
+   "precision_ci": [
+    0.4345379985423369,
+    0.4566715468947514
+   ],
+   "recall": 0.9759615384615384,
+   "recall_ci": [
+    0.970372789110431,
+    0.9805172168152578
+   ],
+   "f1": 0.6118251928020566,
+   "false_merge_rate": 0.9619175627240143,
+   "fmr_ci": [
+    0.9558940853706261,
+    0.9671466956633299
+   ],
+   "merged": 7745,
+   "tp": 3451,
+   "fp": 4294,
+   "fn": 85
+  },
+  "cos>=0.90": {
+   "precision": 0.45039602631225667,
+   "precision_ci": [
+    0.4391257571512076,
+    0.4617174326463591
+   ],
+   "recall": 0.9488122171945701,
+   "recall_ci": [
+    0.9410488111331236,
+    0.955601479659549
+   ],
+   "f1": 0.6108329540282202,
+   "false_merge_rate": 0.9171146953405018,
+   "fmr_ci": [
+    0.9086635088792552,
+    0.9248485834026199
+   ],
+   "merged": 7449,
+   "tp": 3355,
+   "fp": 4094,
+   "fn": 181
+  },
+  "cos>=0.95": {
+   "precision": 0.4739110358627059,
+   "precision_ci": [
+    0.46178838288041135,
+    0.48606452281106105
+   ],
+   "recall": 0.8707579185520362,
+   "recall_ci": [
+    0.8592968949954227,
+    0.8814142147898287
+   ],
+   "f1": 0.6137745440047842,
+   "false_merge_rate": 0.7656810035842294,
+   "fmr_ci": [
+    0.7530300818156541,
+    0.7778750424841869
+   ],
+   "merged": 6497,
+   "tp": 3079,
+   "fp": 3418,
+   "fn": 457
+  },
+  "cos>=0.80+NLI": {
+   "precision": 0.6034415330465389,
+   "precision_ci": [
+    0.5899612221633277,
+    0.616766551513763
+   ],
+   "recall": 0.872737556561086,
+   "recall_ci": [
+    0.8613467634992343,
+    0.8833193255144661
+   ],
+   "f1": 0.7135260115606936,
+   "false_merge_rate": 0.4543010752688172,
+   "fmr_ci": [
+    0.43974022296829357,
+    0.4689405145045838
+   ],
+   "merged": 5114,
+   "tp": 3086,
+   "fp": 2028,
+   "fn": 450
+  },
+  "cos>=0.80+NLI+slots": {
+   "precision": 0.6040287769784173,
+   "precision_ci": [
+    0.5876617730363615,
+    0.6201660280339719
+   ],
+   "recall": 0.5936085972850679,
+   "recall_ci": [
+    0.5773263924371601,
+    0.6096876253652184
+   ],
+   "f1": 0.5987733561546141,
+   "false_merge_rate": 0.30824372759856633,
+   "fmr_ci": [
+    0.2948672218939525,
+    0.3219499902471406
+   ],
+   "merged": 3475,
+   "tp": 2099,
+   "fp": 1376,
+   "fn": 1437
+  },
+  "cos>=0.90+NLI+slots": {
+   "precision": 0.6106666666666667,
+   "precision_ci": [
+    0.5940991034438777,
+    0.6269825832501655
+   ],
+   "recall": 0.5828619909502263,
+   "recall_ci": [
+    0.5665280435587277,
+    0.5990160870034986
+   ],
+   "f1": 0.5964404572420778,
+   "false_merge_rate": 0.29435483870967744,
+   "fmr_ci": [
+    0.28116650516110875,
+    0.30789681346683917
+   ],
+   "merged": 3375,
+   "tp": 2061,
+   "fp": 1314,
+   "fn": 1475
+  }
+ },
+ "locomo": {
+  "merged_cos090": 26,
+  "kept_nli": 10,
+  "kept_nli_slots": 10,
+  "examples_rejected": [
+   {
+    "a": "John expressed that friendship means a lot to him and that he values having each other's backs with Maria.",
+    "b": "John mentions that Maria's support and friendship mean everything to him.",
+    "cos": 0.91
+   },
+   {
+    "a": "Maria volunteers at a homeless shelter.",
+    "b": "Maria volunteers at a homeless shelter, which she started about a year ago after witnessing a struggling family on the streets.",
+    "cos": 0.918
+   },
+   {
+    "a": "Maria admires John's determination and commitment to helping others.",
+    "b": "Maria mentions that John's commitment to helping others is inspiring.",
+    "cos": 0.904
+   },
+   {
+    "a": "Joanna is keen to try Nate's dairy-free dessert recipe.",
+    "b": "Joanna is excited to try Nate's dairy-free desserts and expresses gratitude for his willingness to share the recipe.",
+    "cos": 0.936
+   },
+   {
+    "a": "Joanna appreciates Nate's support and expresses her gratitude for it.",
+    "b": "Joanna is grateful for Nate's support and encouragement.",
+    "cos": 0.922
+   },
+   {
+    "a": "Audrey enjoys exploring nature with her dogs.",
+    "b": "Audrey enjoys moments with her dogs in nature as they are chill and happy companions for exploring the outdoors.",
+    "cos": 0.937
+   },
+   {
+    "a": "Andrew enjoys outdoor activities like hiking and finds it rejuvenating to be in nature.",
+    "b": "Andrew enjoys hiking and finds it the best outdoor activity.",
+    "cos": 0.927
+   },
+   {
+    "a": "Andrew is planning a hike with Audrey and her dogs for next month.",
+    "b": "Andrew has plans for a hike next month and invited Audrey and her pups to join along.",
+    "cos": 0.93
+   },
+   {
+    "a": "Audrey mentioned making personalized tags for her dogs to show love and make them feel special.",
+    "b": "Audrey put a lot of love and effort into making the personalized tags for her pets.",
+    "cos": 0.921
+   },
+   {
+    "a": "Andrew enjoys hiking and finds it the best outdoor activity.",
+    "b": "Andrew enjoys hiking in the great outdoors.",
+    "cos": 0.925
+   },
+   {
+    "a": "Audrey learned a new skill related to dog grooming in August.",
+    "b": "Audrey took a dog grooming course to learn techniques.",
+    "cos": 0.911
+   },
+   {
+    "a": "Audrey sells the jewelry she makes and donates a portion of the profits to an animal shelter.",
+    "b": "Audrey donates to an animal shelter as a way of combining her passion for making jewelry and making a difference.",
+    "cos": 0.901
+   }
+  ]
+ }
+}

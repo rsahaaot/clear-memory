@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLEAR console</title>
+<style>
+  :root{--bg:#f6f5f2;--panel:#fff;--ink:#1d2327;--mute:#66707a;--line:#e2e0da;--acc:#2f5d8a;--ok:#2e7d4f;--warn:#a6611a;--bad:#a83232;--chip:#eef2f6}
+  *{box-sizing:border-box}
+  body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  header{display:flex;align-items:center;gap:16px;padding:14px 24px;border-bottom:1px solid var(--line);background:var(--panel)}
+  header h1{font-size:17px;margin:0;font-weight:650;letter-spacing:.2px}
+  header .sub{color:var(--mute);font-size:12.5px}
+  header .right{margin-left:auto;display:flex;gap:8px;align-items:center}
+  input,textarea,select{font:inherit;border:1px solid var(--line);border-radius:6px;padding:7px 9px;background:#fff;color:var(--ink)}
+  textarea{width:100%;resize:vertical;min-height:64px}
+  button{font:inherit;border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:6px;padding:7px 14px;cursor:pointer}
+  button.ghost{background:#fff;color:var(--acc)}
+  button.danger{background:var(--bad);border-color:var(--bad)}
+  button:disabled{opacity:.5;cursor:default}
+  main{display:grid;grid-template-columns:minmax(330px,1fr) minmax(420px,1.35fr);gap:18px;padding:18px 24px;max-width:1500px;margin:0 auto}
+  section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+  section h2{font-size:13px;text-transform:uppercase;letter-spacing:.7px;color:var(--mute);margin:0 0 10px;font-weight:600}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+  .row > input[type=text]{flex:1;min-width:120px}
+  .col{display:flex;flex-direction:column;gap:18px}
+  .answer{background:#f3f7fb;border-left:3px solid var(--acc);padding:10px 12px;border-radius:4px;margin:10px 0;white-space:pre-wrap}
+  .ev{border-top:1px solid var(--line);padding:7px 0;font-size:13px}
+  .ev .meta{color:var(--mute);font-size:11.5px;font-family:ui-monospace,Consolas,monospace}
+  .chip{display:inline-block;padding:1px 7px;border-radius:10px;background:var(--chip);font-size:11.5px;margin-right:4px}
+  .ACTIVE{color:var(--ok)} .REVOKED,.INVALID{color:var(--bad)} .SUPERSEDED,.EVICTED{color:var(--warn)}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th,td{text-align:left;border-bottom:1px solid var(--line);padding:6px 6px;vertical-align:top}
+  th{color:var(--mute);font-weight:600}
+  td.id{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:var(--mute);max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+  .msg{font-size:12.5px;margin-top:6px;min-height:18px}
+  .msg.err{color:var(--bad)} .msg.ok{color:var(--ok)}
+  .scroll{max-height:420px;overflow:auto}
+  .confirm{border:1px solid var(--bad);background:#fbf3f3;border-radius:8px;padding:10px 12px;margin-top:10px}
+  label.inline{display:flex;gap:6px;align-items:center;color:var(--mute);font-size:12.5px}
+  .stat{font-size:12.5px;color:var(--mute)}
+  @media (max-width:980px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>CLEAR</h1><div class="sub">Content-Level Erasure with Atomic Revocation for LLM assistant memory</div></div>
+  <div class="right">
+    <input id="token" type="password" placeholder="API token" size="30" autocomplete="off">
+    <button class="ghost" id="connect">Connect</button>
+    <span class="stat" id="who"></span>
+  </div>
+</header>
+<main>
+  <div class="col">
+    <section>
+      <h2>Ask your memory</h2>
+      <textarea id="q" placeholder="e.g. When did Caroline go to the support group?"></textarea>
+      <div class="row">
+        <label class="inline">top-k <input id="k" type="number" min="1" max="32" value="8" style="width:64px"></label>
+        <label class="inline"><input id="gen" type="checkbox" checked> generate answer with the local LLM</label>
+        <button id="ask" style="margin-left:auto">Ask</button>
+      </div>
+      <div id="answer"></div>
+      <div id="evidence" class="scroll"></div>
+      <div class="msg" id="askmsg"></div>
+    </section>
+    <section>
+      <h2>Add a memory</h2>
+      <textarea id="text" placeholder="A message the user said, e.g. I moved to Lyon last month."></textarea>
+      <div class="row">
+        <input id="speaker" type="text" placeholder="speaker (optional)">
+        <input id="scope" type="text" placeholder="scope / session (optional)">
+      </div>
+      <div class="row">
+        <label class="inline"><input id="extract" type="checkbox"> extract facts with the LLM</label>
+        <button id="add" style="margin-left:auto">Add</button>
+      </div>
+      <div class="msg" id="addmsg"></div>
+    </section>
+    <section>
+      <h2>Forget</h2>
+      <div class="row">
+        <select id="stype">
+          <option value="text">memories matching text</option>
+          <option value="node">node id(s)</option>
+          <option value="event">event id(s)</option>
+          <option value="scope">whole scope / session</option>
+          <option value="claim">claim key</option>
+        </select>
+        <input id="sel" type="text" placeholder="what to forget (comma-separate several ids)">
+        <button class="ghost" id="resolve">Preview</button>
+      </div>
+      <div id="resolved"></div>
+      <div class="msg" id="fmsg"></div>
+    </section>
+  </div>
+  <div class="col">
+    <section>
+      <h2>Memory</h2>
+      <div class="row">
+        <select id="fstate"><option value="">all states</option><option>ACTIVE</option><option>SUPERSEDED</option><option>REVOKED</option><option>INVALID</option><option>EVICTED</option></select>
+        <select id="fkind"><option value="">all kinds</option><option>source</option><option>fact</option><option>summary</option></select>
+        <button class="ghost" id="refresh">Refresh</button>
+        <span class="stat" id="stats" style="margin-left:auto"></span>
+      </div>
+      <div class="scroll"><table><thead><tr><th>id</th><th>kind</th><th>state</th><th>scope</th><th>text</th></tr></thead><tbody id="nodes"></tbody></table></div>
+      <div class="stat" style="margin-top:6px">Click an id to copy it into the forget box. Revoked and invalidated rows never show content.</div>
+    </section>
+    <section>
+      <h2>Operations audit</h2>
+      <div class="scroll" style="max-height:260px"><table><thead><tr><th>operation</th><th>type</th><th>epoch</th><th>logical</th><th>purge</th><th>targets</th><th>closure</th><th>rebuilt</th></tr></thead><tbody id="ops"></tbody></table></div>
+    </section>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let TOKEN = sessionStorage.getItem('clear_token') || '';
+$('token').value = TOKEN;
+const esc = s => (s ?? '').toString().replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(method, path, body){
+  const r = await fetch(path, {method, headers:{'Content-Type':'application/json','Authorization':'Bearer '+TOKEN}, body: body?JSON.stringify(body):undefined});
+  let data = null; try { data = await r.json(); } catch(e) {}
+  if(!r.ok){ const d = data && data.detail; throw new Error((typeof d === 'string' ? d : JSON.stringify(d)) || ('HTTP '+r.status)); }
+  return data;
+}
+function msg(id, text, kind){ const el=$(id); el.textContent=text||''; el.className='msg '+(kind||''); }
+$('connect').onclick = async () => {
+  TOKEN = $('token').value.trim(); try{ sessionStorage.setItem('clear_token', TOKEN);}catch(e){}
+  try { const s = await api('GET','/v1/stats'); $('who').textContent = 'connected · epoch '+s.epoch; refresh(); }
+  catch(e){ $('who').textContent = 'not connected: '+e.message; }
+};
+$('ask').onclick = async () => {
+  const q = $('q').value.trim(); if(!q) return;
+  $('ask').disabled = true; msg('askmsg', $('gen').checked ? 'Retrieving and generating (local LLM, may take a few seconds)…' : 'Retrieving…');
+  $('answer').innerHTML=''; $('evidence').innerHTML='';
+  try{
+    const r = await api('POST','/v1/query',{query:q, top_k:+$('k').value||8, generate:$('gen').checked});
+    if(r.answer!==null) $('answer').innerHTML = '<div class="answer">'+esc(r.answer)+'</div>';
+    $('evidence').innerHTML = r.evidence.map(e => `<div class="ev"><span class="chip">${esc(e.kind)}</span>${esc(e.text)}<div class="meta">${esc(e.id)} · score ${e.score}</div></div>`).join('') || ((r.evidence_ids||[]).length ? '<div class="stat">Answer served from the response cache of this epoch; evidence ids: '+esc(r.evidence_ids.join(', '))+'</div>' : '<div class="stat">No eligible memory matched.</div>');
+    msg('askmsg', `epoch ${r.epoch}${r.cached?' · cached':''}${r.retries?' · fenced retry':''}`, 'ok');
+  }catch(e){ msg('askmsg', e.message, 'err'); }
+  $('ask').disabled = false;
+};
+$('add').onclick = async () => {
+  const text = $('text').value.trim(); if(!text) return;
+  $('add').disabled = true; msg('addmsg', 'Saving…');
+  try{
+    const r = await api('POST','/v1/events',{text, speaker:$('speaker').value.trim(), scope:$('scope').value.trim()||null, extract:$('extract').checked});
+    msg('addmsg', `${r.status}: source ${r.source_id.slice(0,8)}… with ${r.claim_ids.length} extracted fact(s)`, 'ok');
+    $('text').value=''; refresh();
+  }catch(e){ msg('addmsg', e.message, 'err'); }
+  $('add').disabled = false;
+};
+$('resolve').onclick = async () => {
+  const st = $('stype').value; let sel = $('sel').value.trim(); if(!sel) return;
+  if(st!=='text' && sel.includes(',')) sel = sel.split(',').map(s=>s.trim()).filter(Boolean);
+  $('resolved').innerHTML=''; msg('fmsg','');
+  try{
+    const r = await api('POST','/v1/forget/resolve',{scope_type:st, selector:sel});
+    if(r.ambiguous){
+      $('resolved').innerHTML = '<div class="stat" style="margin:8px 0">Several memories match. Pick one:</div>' +
+        r.candidates.map(c=>`<div class="ev"><button class="ghost pick" data-id="${esc(c.id)}">select</button> <span class="chip">${esc(c.kind)}</span>${esc(c.preview)} <span class="meta">sim ${c.similarity}</span></div>`).join('');
+      document.querySelectorAll('.pick').forEach(b => b.onclick = () => { $('stype').value='node'; $('sel').value=b.dataset.id; $('resolve').click(); });
+      return;
+    }
+    const cc = Object.entries(r.closure_counts||{}).map(([k,v])=>`${v} ${k}`).join(', ');
+    $('resolved').innerHTML = `<div class="confirm"><b>${esc(r.operation)}</b> on ${r.targets.length} target(s). This will deny: ${esc(cc)} (including derived summaries/facts that lose all support; rebuilt summaries keep only surviving evidence).<div class="row"><button class="danger" id="doforget">Confirm forget</button><button class="ghost" id="cancel">Cancel</button></div></div>`;
+    $('cancel').onclick = () => $('resolved').innerHTML='';
+    $('doforget').onclick = async () => {
+      try{
+        const op = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()));
+        const f = await api('POST','/v1/forget',{operation_id:op, confirmation_token:r.confirmation_token});
+        $('resolved').innerHTML=''; msg('fmsg', `Forgotten. epoch ${f.epoch} · ${f.logical_status} · purge ${f.purge_status}`, 'ok');
+        setTimeout(refresh, 400);
+      }catch(e){ msg('fmsg', e.message, 'err'); }
+    };
+  }catch(e){ msg('fmsg', e.message, 'err'); }
+};
+async function refresh(){
+  try{
+    const q = new URLSearchParams({limit:300}); if($('fstate').value) q.set('state',$('fstate').value); if($('fkind').value) q.set('kind',$('fkind').value);
+    const [nodes, stats, ops] = await Promise.all([api('GET','/v1/memory?'+q), api('GET','/v1/stats'), api('GET','/v1/operations')]);
+    $('nodes').innerHTML = nodes.map(n=>`<tr><td class="id" title="${esc(n.id)}" data-id="${esc(n.id)}">${esc(n.id)}</td><td>${esc(n.kind)}</td><td class="${n.state}">${n.state}</td><td>${esc(n.scope||'')}</td><td>${n.text===null?'<span class="stat">— content purged —</span>':esc(n.text)}</td></tr>`).join('');
+    document.querySelectorAll('td.id').forEach(td => td.onclick = () => { $('stype').value='node'; $('sel').value=td.dataset.id; });
+    const act = stats.counts.filter(c=>c.state==='ACTIVE').reduce((a,c)=>a+c.n,0);
+    $('stats').textContent = `epoch ${stats.epoch} · ${act} active · ${(stats.active_bytes/1024).toFixed(1)} KiB`;
+    $('who').textContent = 'connected · epoch '+stats.epoch;
+    $('ops').innerHTML = ops.map(o=>`<tr><td class="id" title="${esc(o.operation_id)}">${esc(o.operation_id)}</td><td>${esc(o.op_type)}</td><td>${o.epoch}</td><td>${esc(o.logical_status)}</td><td>${esc(o.purge_status)}</td><td>${o.n_targets}</td><td>${o.n_closure}</td><td>${o.n_rebuilt}</td></tr>`).join('');
+  }catch(e){ $('who').textContent = 'not connected: '+e.message; }
+}
+$('refresh').onclick = refresh; $('fstate').onchange = refresh; $('fkind').onchange = refresh;
+if(TOKEN) refresh();
+</script>
+</body>
+</html>
