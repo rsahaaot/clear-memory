@@ -154,7 +154,7 @@ ollama pull qwen2.5:3b && ollama pull qwen2.5:1.5b && ollama pull qwen2.5:0.5b &
 | RQ6 adversarial | `python -m eval.run_injection --n 100`, `python -m eval.run_paraphrase_probes`, `pytest tests/test_tenant_fuzz.py` |
 | RQ6 crashes and concurrency | `python -m eval.run_crash --trials 120`, `python -m eval.run_robustness --out e3race --parts b --trials 30` |
 | RQ7 cost and scale | `python -m eval.run_closure_scale`, `python -m eval.run_load`, `python -m eval.run_compact_timing` |
-| byte-budget retention (not in the paper) | `python -m eval.run_budget`, `python -m eval.tune_budget` |
+| RQ8 budgeted retention | `python -m eval.run_budget`, `python -m eval.tune_budget` |
 | all tables and graphs | `python -m eval.report` then `python -m eval.plots_paper` (writes into `paper/`) |
 
 The raw outputs used in the paper (probe-level and item-level JSONL, LLM response caches keyed by prompt hash,

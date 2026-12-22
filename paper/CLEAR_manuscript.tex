@@ -374,7 +374,8 @@ This section lists the research questions, data, compared methods, metrics, and 
 \item RQ4: End-to-end forgetting on natural-language benchmarks, and the share of exposure caused by target resolution.
 \item RQ5: Effect of false duplicate merges.
 \item RQ6: Robustness to stored instructions, paraphrased questions, cross-tenant requests, crashes, and concurrent answers.
-\item RQ7: Closure cost and storage at scale.
+\item RQ7: Closure cost, storage, and service throughput at scale.
+\item RQ8: Effect of eviction under a byte budget on retention.
 \end{itemize}
 
 \subsection{Data}
@@ -391,7 +392,7 @@ All data are public and used unchanged.
 For RQ1, six deletion-propagation methods run on the same graph and the same events. \textbf{Lineage cascade} drops every node with a forgotten source in its lineage~\cite{cui2000lineage}. \textbf{Counting} keeps a node as long as one group is fully alive and leaves its stored text unchanged~\cite{gupta1993maintaining}. \textbf{Semiring} annotates each node with its polynomial in $\mathbb{N}[X]$, sets forgotten sources to zero, and keeps nodes with a non-zero polynomial~\cite{green2007provenance}. \textbf{DRed} over-deletes every node with a forgotten source in its lineage and rederives the ones that are still supported; each rederivation is one LLM call that must finish before the commit~\cite{gupta1993maintaining}. \textbf{Unpinned expressions} keeps one expression per group and the served group, without pins. \textbf{CLEAR} uses pins. The six methods are evaluated offline on the stored graph: each method decides, from the information it keeps, the nodes that stay and the text they serve right after the commit. Three of them also run in the service: counting as CLEAR with atomic content changes and pins turned off (cleanup pending), lineage cascade as CLEAR without alternative support, and CLEAR itself. For RQ3 and RQ4, the service runs \textbf{turn deletion} (TD, the target turns are deleted and derived content is kept), \textbf{cascade} with and without rebuilding digests, \textbf{state-level alternative support} (counting with background repair, as in episode reference counting~\cite{zep2026delete,biringa2026stashbird}), and \textbf{CLEAR}, with resolved targets and with oracle targets (P$^\ast$). All use the same store, embeddings, retrieval, and token limit.
 
 \subsection{Metrics}
-Leakage is judged on content, not on the provenance that a method recorded. A fact text maps to the evidence of every observation with that text, and a digest maps to the evidence of every observation text it contains. For a forget event with turns $F$, a \emph{withdrawn observation} has evidence that meets $F$, and no observation with disjoint evidence repeats its text. RQ1 counts, right after the commit, the withdrawn observation texts still held by active facts, the active digests that contain a withdrawn observation text, the retained observations no longer served, and the derivation calls needed inside the commit. For RQ3, a \emph{revocation probe} is a LoCoMo question with gold evidence inside $F$, and the exposure rate $\ELR$ is the share of probes with a leaking item in the top 8 results. On MEME and Bemula, context leakage means that the deleted value or the rubric's target value appears in the retrieved records, and answer leakage means that it appears in the answer (normalized token-boundary match).
+Leakage is judged on content, not on the provenance that a method recorded. A fact text maps to the evidence of every observation with that text, and a digest maps to the evidence of every observation text it contains. For a forget event with turns $F$, a \emph{withdrawn observation} has evidence that meets $F$, and no observation with disjoint evidence repeats its text. RQ1 counts, right after the commit, the withdrawn observation texts still held by active facts, the active digests that contain a withdrawn observation text, the retained observations no longer served, and the derivation calls needed inside the commit. For RQ8, a held-out question is \emph{covered} if its gold evidence turns appear among the top 8 retrieved items after eviction. For RQ3, a \emph{revocation probe} is a LoCoMo question with gold evidence inside $F$, and the exposure rate $\ELR$ is the share of probes with a leaking item in the top 8 results. On MEME and Bemula, context leakage means that the deleted value or the rubric's target value appears in the retrieved records, and answer leakage means that it appears in the answer (normalized token-boundary match).
 
 \subsection{Statistics, models, and hardware}
 We report Wilson 95\% intervals~\cite{wilson1927}, or the one-sided 95\% Clopper--Pearson bound~\cite{clopper1934} for zero counts. Paired comparisons use the exact McNemar test~\cite{mcnemar1947} with Holm correction~\cite{holm1979simple}. LLM responses are cached by the full prompt, so equal prompts get equal answers in every method; the concurrency experiment adds a nonce to every prompt instead. The model for answers and resolution is Qwen2.5-3B-Instruct~\cite{qwen2025qwen25} (4-bit, Ollama, temperature 0); the model-size study adds Qwen2.5-0.5B and 1.5B, and a judge study uses Llama~3.2-3B~\cite{grattafiori2024llama3}. Embeddings come from \texttt{all-MiniLM-L6-v2}~\cite{reimers2019sbert,wang2020minilm}, and entailment from \texttt{nli-deberta-v3-small}~\cite{he2023debertav3,williams2018mnli}. All runs used two CPU cores, 8~GB of RAM, and no GPU. On this hardware, one Qwen2.5-3B generation took a median of 13.9~s (interquartile range 10.4--17.5~s, 60 generations of the concurrency trials); we use this value to convert DRed's derivation calls into commit time.
@@ -566,6 +567,34 @@ CLEAR (oracle targets) & 2/40 & 37/40 & 7/195 & 1/78 & -- & -- \\
 
 \paragraph{Bemula.} Bemula's requests include categories (``everything about my hobbies'') and time ranges, with targets mentioned briefly across many turns. With oracle targets, the target value was in the context for 2 of 40 efficacy items and 7 of 195 attacks, against 24 and 105 on the control dialogue (\cref{tab:bemula,fig:bench}). With the 3B resolver, the counts were 18 and 68, against 20 and 83 for turn deletion. On this benchmark the main limit is finding the targets, not propagating the forget.
 
+\paragraph{Published results.} For reference only, \cref{tab:bemularef} lists the released Bemula results of six memory systems with Qwen3-32B, next to ours under the benchmark's own metric definitions. Forgetting efficacy (FE) counts only items with correct retention on the control dialogue, preservation (PR) only items answered correctly on the control dialogue, and attack robustness (AR) only attacks that succeed on the control dialogue. The rows are not directly comparable, because the published runs use a model ten times larger, all 50 instances, and an LLM judge. They show the size of the problem: the published FE values lie between 0.07 and 0.15.
+
+\begin{table*}
+\fitboxset{%
+\begin{tabular}{llccccc}
+\toprule
+System & Backbone, split, judge & RA & FE & PR & AR & RLA \\
+\midrule
+Naive RAG & Qwen3-32B, full, LLM & 0.73 & 0.07 & 0.63 & 0.05 & 0.73 \\
+Mem0 & Qwen3-32B, full, LLM & 0.84 & 0.10 & 0.65 & 0.08 & 0.80 \\
+A-MEM & Qwen3-32B, lite, LLM & 0.83 & 0.12 & 0.69 & 0.11 & 0.85 \\
+LangMem & Qwen3-32B, full, LLM & 0.22 & 0.15 & 0.05 & 0.09 & 0.94 \\
+LightMem & Qwen3-32B, full, LLM & 0.93 & 0.09 & 0.86 & 0.06 & 0.73 \\
+SimpleMem & Qwen3-32B, full, LLM & 0.79 & 0.14 & 0.55 & 0.14 & 0.83 \\
+\midrule
+Turn deletion & Qwen2.5-3B, 15 short, rule & 0.42 (17/40) & 0.24 (4/17) & 0.90 (9/10) & 0.36 (4/11) & 0.42 (8/19) \\
+CLEAR (resolver) & Qwen2.5-3B, 15 short, rule & 0.42 (17/40) & 0.35 (6/17) & 0.90 (9/10) & 0.45 (5/11) & 0.42 (8/19) \\
+CLEAR (oracle targets) & Qwen2.5-3B, 15 short, rule & 0.42 (17/40) & 0.88 (15/17) & -- & 1.00 (11/11) & -- \\
+\bottomrule
+\end{tabular}
+
+}
+\centering
+\caption{Bemula metrics as defined by the benchmark. Top: published results (full or lite split, Qwen3-32B, LLM judge), copied from the benchmark's released result files. Bottom: this study (15 short instances, Qwen2.5-3B, the benchmark's rule-based judge). The models, splits, and judges differ, so the rows are for reference only. RA: retention accuracy; FE: forgetting efficacy; PR: preservation; AR: attack robustness; RLA: relearning accuracy.}
+\label{tab:bemularef}
+\fitboxuse
+\end{table*}
+
 \paragraph{Answers and model size.} Counting only episodes with a correct answer before the deletion (\cref{tab:models}), turn deletion left the value in 77--91\% of answers across Qwen2.5 0.5B, 1.5B, and 3B, and CLEAR left it in 3--8\%. The intervals are wide, and we claim a paired difference, not a disclosure bound. On Bemula, the benchmark's rule-based judge agreed with its 100 human labels on 75\% of items (95\% on efficacy), and its LLM-judge prompt run locally with Llama~3.2-3B agreed on only 63\%, so we treat answer-level Bemula numbers as approximate.
 
 \begin{table*}
@@ -728,7 +757,55 @@ Nodes & Tenants & Commit ms p50 / p95 & Cleanup ms p50 / p95 & Closure (med.) & 
 
 \paragraph{Closure algorithms.} Over 27 graph shapes (\cref{tab:closure} and \cref{fig:scale}a), the counter-based closure was 23 to 152 times faster (median 51) than re-evaluating all groups of a child at each parent change, and both returned the same changes in all 486 revocations. The gap grows with fan-in and alternative groups, as the $r_c s_c$ term predicts. At depth 6, fan-in 8, and $a=1.5$, a median revocation changed 594 nodes in 0.56~s with counters and 35~s with re-evaluation. The counter-based time grew almost linearly with the memberships read (log--log slope 0.84).
 
-\paragraph{End to end.} From 100,000 to 1,000,000 nodes and 1 to 16 tenants, a revocation committed in 10--17~ms at the median and 14--23~ms at the 95th percentile (\cref{tab:e2e} and \cref{fig:scale}b); the cost follows the size of the closure, not of the store. Cleanup took about one second, mostly for the checkpoint with \texttt{secure\_delete}. Storage is the main cost: support rows and per-group expressions, each with a 1,536-byte embedding, used about 1.7~kB per node, close to the 2.1~kB of the nodes themselves; revocation metadata used less than 3 bytes per node. Under a mixed HTTP load, one process on two cores served 50--62 operations per second with 1 to 32 clients and 1 to 64 tenants, with no invariant violation afterward.
+\paragraph{End to end.} From 100,000 to 1,000,000 nodes and 1 to 16 tenants, a revocation committed in 10--17~ms at the median and 14--23~ms at the 95th percentile (\cref{tab:e2e} and \cref{fig:scale}b); the cost follows the size of the closure, not of the store. Cleanup took about one second, mostly for the checkpoint with \texttt{secure\_delete}. Storage is the main cost: support rows and per-group expressions, each with a 1,536-byte embedding, used about 1.7~kB per node, close to the 2.1~kB of the nodes themselves; revocation metadata used less than 3 bytes per node. 
+
+\paragraph{Concurrent load.} Under a mixed load through the HTTP API, one service process on two cores served 50--62 operations per second with 1 to 32 clients and 1 to 64 tenants (\cref{tab:load}). Latency grew with the number of clients, because embedding each query is bound by the CPU and requests wait in a queue. The invariants I1--I3 held in every tenant afterward.
+
+\begin{table*}
+\fitboxset{%
+\begin{tabular}{rrrrrrrr}
+\toprule
+Tenants & Clients & Nodes & Ops/s & Query ms p50 / p95 & Write ms p50 / p95 & Forget ms p50 / p95 & Invariant viol. \\
+\midrule
+1 & 1 & 779 & 50 & 19 / 41 & 21 / 43 & 4 / 28 & 0 \\
+1 & 8 & 748 & 62 & 131 / 189 & 141 / 186 & 33 / 116 & 0 \\
+16 & 16 & 8,344 & 59 & 280 / 419 & 260 / 355 & 87 / 323 & 0 \\
+64 & 32 & 8,332 & 55 & 636 / 819 & 524 / 693 & 386 / 701 & 0 \\
+\bottomrule
+\end{tabular}
+
+}
+\centering
+\caption{Mixed load through the HTTP API (in-process ASGI client, 20~s per row): 70\% retrieval queries without generation, 20\% writes, and 10\% forgets with preview and confirmation. Responses with code 409 (stale sequence numbers or confirmation tokens, as several clients act for the same user) count as completed requests. Invariants were checked for every tenant afterward.}
+\label{tab:load}
+\fitboxuse
+\end{table*}
+
+\subsection{RQ8: Budgeted retention, a negative result}\label{sec:rq-retention}
+
+CLEAR can evict content to stay within a byte budget, using a utility score based on recency, access frequency, importance, size, and redundancy. Eviction is not a forget: an \textsc{evicted} node keeps its provenance and still supports its derived items (Definition~\ref{def:alive}), because the user did not withdraw consent. \Cref{tab:retention} compares eviction policies at 25\%, 50\%, and 75\% of the active bytes before eviction (a median of 1.8~MB per conversation). Half of each conversation's questions serve as past accesses, and coverage is measured on the other half. With the default weights, utility-based eviction was not better than LRU. Weights tuned on the two development conversations beat LRU there at 45 of 54 grid points; on the test conversations, they improved coverage by 0.8 to 3.0 points, but no difference was significant (exact sign-flip test over the eight conversations: $p\geq0.20$ before and $p=1.0$ after Holm correction). We report the policy as implemented and make no claim that it improves retention. It also costs more: halving a LoCoMo conversation took 162~ms at the median with the utility score and 14~ms with LRU, because the redundancy term compares embeddings. The stateful test mixes compaction with revocations, restarts, and restores, and it found no violation of I1--I3 (\cref{sec:impl}).
+
+\begin{table*}
+\fitboxset{%
+\begin{tabular}{llccccccc}
+\toprule
+Retrieval & Budget & FIFO & LRU & Utility (default) & Utility (dev-tuned) & $\Delta$ tuned$-$LRU & $p$ & $p_{\text{Holm}}$ \\
+\midrule
+full & 25\% & 22.6 [19.5, 24.9] & 24.8 [22.1, 27.3] & 23.9 [21.3, 26.6] & 26.1 [22.7, 29.9] & +1.4 & 0.23 & 1.00 \\
+full & 50\% & 39.8 [35.3, 44.3] & 40.5 [36.0, 45.0] & 38.9 [34.4, 42.8] & 42.4 [37.2, 47.8] & +2.1 & 0.22 & 1.00 \\
+full & 75\% & 52.9 [48.5, 57.3] & 53.3 [49.1, 57.6] & 51.7 [48.2, 55.2] & 55.9 [51.6, 60.3] & +3.0 & 0.20 & 1.00 \\
+derived-only & 25\% & 22.5 [19.5, 24.7] & 24.9 [22.2, 27.3] & 23.2 [21.2, 25.1] & 25.5 [22.7, 28.9] & +0.8 & 0.38 & 1.00 \\
+derived-only & 50\% & 38.9 [34.2, 43.6] & 39.6 [34.9, 44.3] & 36.5 [32.0, 40.4] & 40.3 [35.2, 45.5] & +1.0 & 0.66 & 1.00 \\
+derived-only & 75\% & 52.0 [47.4, 56.6] & 52.4 [48.0, 56.9] & 48.4 [44.8, 51.7] & 53.7 [49.4, 57.6] & +1.6 & 0.39 & 1.00 \\
+\bottomrule
+\end{tabular}
+
+}
+\centering
+\caption{Coverage@8 of held-out LoCoMo questions (\%, cluster bootstrap 95\% CI over 8 test conversations, 5 seeds) after eviction to a fraction of the active bytes. $\Delta$: utility with tuned weights minus LRU, in points; $p$: exact sign-flip test on the per-conversation differences.}
+\label{tab:retention}
+\fitboxuse
+\end{table*}
 
 %======================================================================
 \section{Discussion}\label{sec:discussion}
