@@ -1,0 +1,22 @@
+{
+  "time_utc": "2026-12-22T17:25:19Z",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v4990-x86_64-with-glibc2.39",
+  "numpy": "2.5.3",
+  "sentence_transformers": "6.3.0",
+  "git": null,
+  "experiment": "DB baselines",
+  "seed": 11,
+  "alias": 0.85,
+  "turn_events_per_conv": 10,
+  "digests": true,
+  "methods": [
+    "cascade",
+    "counting",
+    "semiring",
+    "dred",
+    "unpinned",
+    "clear"
+  ],
+  "runtime_s": 3.755241870880127
+}

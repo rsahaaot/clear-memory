@@ -51,6 +51,7 @@ def load(name):
 def save(fig, name):
     FIG.mkdir(parents=True, exist_ok=True)
     fig.savefig(FIG / name)
+    fig.savefig(FIG / (Path(name).stem + ".png"), dpi=300)
     plt.close(fig)
 
 
@@ -210,15 +211,19 @@ def scale():
     a1.set_title("(a) closure cost, 486 revocations", loc="left")
     a1.grid(**GRID)
     a1.set_axisbelow(True)
-    a1.legend(frameon=False, loc="lower right", markerscale=1.4, handletextpad=0.3)
+    a1.legend(frameon=False, loc="lower right", markerscale=1.4, handletextpad=0.3, borderaxespad=0.2)
     for t, mk, mfc in ((1, "o", "black"), (16, "s", "white")):
         rr = sorted([r for r in e2e if r["tenants"] == t], key=lambda r: r["nodes"])
         n = [r["nodes"] for r in rr]
-        ten = f"{t} tenant{'s' if t > 1 else ''}"
-        a2.plot(n, [r["commit_ms_p50"] for r in rr], color="black", ls="-", marker=mk, mfc=mfc, ms=4.5,
-                label=f"median, {ten}")
-        a2.plot(n, [r["commit_ms_p95"] for r in rr], color="black", ls=":", marker=mk, mfc=mfc, ms=4.5,
-                label=f"95th percentile, {ten}")
+        a2.plot(n, [r["commit_ms_p50"] for r in rr], color="black", ls="-", marker=mk, mfc=mfc, ms=4.5)
+        a2.plot(n, [r["commit_ms_p95"] for r in rr], color="black", ls=":", marker=mk, mfc=mfc, ms=4.5)
+    from matplotlib.lines import Line2D
+    stat = [Line2D([], [], color="black", ls="-"), Line2D([], [], color="black", ls=":")]
+    ten = [Line2D([], [], color="black", ls="none", marker="o", mfc="black", ms=4.5),
+           Line2D([], [], color="black", ls="none", marker="s", mfc="white", ms=4.5)]
+    l1 = a2.legend(stat, ["median", "95th percentile"], frameon=False, loc="upper left", handlelength=2.2)
+    a2.add_artist(l1)
+    a2.legend(ten, ["1 tenant", "16 tenants"], frameon=False, loc="upper right")
     a2.set_xscale("log")
     a2.set_xticks([1e5, 3e5, 1e6])
     a2.set_xticklabels(["100k", "300k", "1M"])
@@ -231,11 +236,35 @@ def scale():
     a2.set_title("(b) end-to-end revocation commit", loc="left")
     a2.grid(axis="y", **GRID)
     a2.set_axisbelow(True)
-    a2.legend(frameon=False, loc="upper center", ncol=2, fontsize=6.6, handlelength=2.2, columnspacing=1.0)
     save(fig, "fig_scale.pdf")
 
 
+# ---------------------------------------------------------------- derivation work vs density
+def dred_density():
+    rows = [json.loads(l) for l in open(ROOT / "runs" / "dbbase" / "dred_scale.jsonl")]
+    dens = sorted({r["a"] for r in rows})
+    fig, ax = plt.subplots(figsize=(3.4, 2.5))
+    k = 5
+    series = (("dred_calls", "DRed: rederivations inside the commit", "-", "s", "black"),
+              ("rebuild", "CLEAR: rebuilds after the commit", "--", "o", "white"),
+              ("switched", "CLEAR: expression switches (no call)", ":", "^", "white"))
+    for key, lab, ls, mk, mfc in series:
+        ys = [np.mean([r[key] for r in rows if r["a"] == a and r["k"] == k]) for a in dens]
+        xs = [a for a, y in zip(dens, ys) if y > 0]
+        ys = [y for y in ys if y > 0]
+        ax.plot(xs, ys, color="black", ls=ls, marker=mk, mfc=mfc, ms=4.5, label=lab)
+    ax.set_yscale("log")
+    ax.set_xlabel("alternative-support density $a$")
+    ax.set_ylabel("nodes per forget (mean)")
+    ax.set_xticks(dens)
+    ax.set_ylim(0.15, 1e4)
+    ax.grid(axis="y", **GRID)
+    ax.set_axisbelow(True)
+    ax.legend(frameon=False, loc="lower left", handlelength=2.4, fontsize=7)
+    save(fig, "fig_dred.pdf")
+
+
 if __name__ == "__main__":
-    for f in (prov_sensitivity, content, bench, models, scale):
+    for f in (prov_sensitivity, content, bench, models, scale, dred_density):
         f()
         print("ok", f.__name__)

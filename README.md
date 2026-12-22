@@ -1,16 +1,18 @@
 # CLEAR
 
-**Content-Level Erasure with Atomic Revocation: lineage-aware forgetting for LLM assistant memory.**
+**Content-Level Erasure with Atomic Revocation: recomputation-free deletion propagation for LLM-derived memory.**
 
 CLEAR is an external memory service for a frozen local LLM. It stores what a user tells an
 assistant as typed memory nodes (raw turns, extracted facts, digests, summaries) linked by explicit
-provenance. Every derived node keeps one *expression* (text and embedding) per alternative support group,
-and every derivation records which parent expression it consumed. When the user asks the assistant to forget
-something, one transaction revokes the target, clears the content of everything whose support is lost,
-re-points surviving nodes to wording that is still derivable, and invalidates downstream digests that consumed
-withdrawn wording. Withdrawn content is therefore never served, not even before physical cleanup has run or
-after it has failed. An epoch fence discards answers generated while a forget committed, and revoked content
-cannot come back through replayed events, restarts, response caches or a restored backup.
+provenance. The derived nodes are views over the user's turns, and the view definition is an LLM call, so
+recomputing a view after a delete is slow and does not reproduce the stored text. CLEAR therefore keeps one
+*expression* (text and embedding) per alternative support group, the texts that deduplication would otherwise
+discard, and pins every derivation to the parent expression it read. A forget runs as one transaction over
+flags, counters, and pointers: it revokes the targets, clears the content of everything that lost its support,
+switches surviving nodes to an expression that is still supported, and invalidates digests that read withdrawn
+wording. No LLM call runs inside the commit, and withdrawn content is never served, not even before cleanup has
+run or after it has failed. An epoch check discards answers generated while a forget committed, and revoked
+content cannot come back through replayed events, restarts, response caches, or a restored backup.
 
 The memory controller, not the LLM, decides what is eligible. The LLM only reads re-checked evidence.
 
@@ -143,22 +145,23 @@ ollama pull qwen2.5:3b && ollama pull qwen2.5:1.5b && ollama pull qwen2.5:0.5b &
 
 | Question | Command |
 |---|---|
-| RQ1 provenance quality | `python -m eval.provenance_auto && bash eval/run_prov_sensitivity.sh` |
-| RQ2 content-level consistency | `python -m eval.run_revocation --out e1pend_dp --variants B4 A2 D P --turn-events 10 --retained 20 --digests --pending --alias 0.85` |
-| RQ3/RQ4 MEME and Bemula | `python -m eval.run_forget_bench meme --gen-systems TD P --agg-systems P TD --k-res 12` and `python -m eval.run_forget_bench bemula --gen-systems TD P "P*"`; model sizes with `--answer-model qwen2.5:1.5b` |
+| RQ1 comparison with database methods (cascade, counting, semiring, DRed, unpinned, CLEAR) | `python -m eval.run_db_baselines` and `python -m eval.run_dred_scale` |
+| RQ2 provenance quality | `python -m eval.provenance_auto && bash eval/run_prov_sensitivity.sh` |
+| RQ3 exposure before and after cleanup | `python -m eval.run_revocation --out e1pend_dp --variants B4 A2 D P --turn-events 10 --retained 20 --digests --pending --alias 0.85` |
+| RQ4 MEME and Bemula | `python -m eval.run_forget_bench meme --gen-systems TD P --agg-systems P TD --k-res 12` and `python -m eval.run_forget_bench bemula --gen-systems TD P "P*"`; model sizes with `--answer-model qwen2.5:1.5b` |
 | judge validation | `python -m eval.run_judge --step 1` |
 | RQ5 merge validation | `python -m eval.run_merge_validation` |
 | RQ6 adversarial | `python -m eval.run_injection --n 100`, `python -m eval.run_paraphrase_probes`, `pytest tests/test_tenant_fuzz.py` |
-| RQ7 crashes and concurrency | `python -m eval.run_crash --trials 120`, `python -m eval.run_robustness --out e3race --parts b --trials 30` |
-| RQ8 cost and scale | `python -m eval.run_closure_scale`, `python -m eval.run_load`, `python -m eval.run_compact_timing` |
-| RQ9 retention | `python -m eval.run_budget`, `python -m eval.tune_budget` |
+| RQ6 crashes and concurrency | `python -m eval.run_crash --trials 120`, `python -m eval.run_robustness --out e3race --parts b --trials 30` |
+| RQ7 cost and scale | `python -m eval.run_closure_scale`, `python -m eval.run_load`, `python -m eval.run_compact_timing` |
+| byte-budget retention (not in the paper) | `python -m eval.run_budget`, `python -m eval.tune_budget` |
 | all tables and graphs | `python -m eval.report` then `python -m eval.plots_paper` (writes into `paper/`) |
 
 The raw outputs used in the paper (probe-level and item-level JSONL, LLM response caches keyed by prompt hash,
 manifests) are in `results/`; large JSONL files are gzip-compressed. Every run writes a `manifest.json` with
 seeds, configuration, library releases, dataset SHA-256 and model digest.
 
-The manuscript source (Springer Nature `sn-jnl` template: `paper/manuscript.tex`; tables generated by `eval/report.py`, graphs by `eval/plots_paper.py`) is in `paper/`.
+The manuscript source is one LaTeX file, `paper/CLEAR_manuscript.tex` (Springer `svjour3` template, figures as PNG in `paper/figs/`); tables come from `eval/report.py` and `runs/dbbase/`, graphs from `eval/plots_paper.py`.
 
 ## 9. Layout
 
