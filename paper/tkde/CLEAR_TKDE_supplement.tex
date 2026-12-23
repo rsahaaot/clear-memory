@@ -1,0 +1,293 @@
+\documentclass[10pt,journal,compsoc]{IEEEtran}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\newsavebox{\fitboxbox}
+\newcommand{\fitboxset}[1]{\sbox{\fitboxbox}{#1}}
+\newcommand{\fitboxuse}{\ifdim\wd\fitboxbox>\linewidth\resizebox{\linewidth}{!}{\usebox{\fitboxbox}}\else\usebox{\fitboxbox}\fi}
+\newcommand{\ELR}{\mathrm{ELR}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\begin{document}
+\title{Supplemental Material for\\ CLEAR: Recomputation-Free Deletion Propagation for LLM-Derived Memory}
+\author{Rahul~Saha, Gulshan~Kumar, and~Mauro~Conti}
+\markboth{IEEE Transactions on Knowledge and Data Engineering}{Saha \MakeLowercase{\textit{et al.}}: Supplemental Material}
+\maketitle
+
+This file holds the complete tables and one figure behind the summaries in the main paper. Section and research-question numbers refer to the main paper. All values come from the scripts and raw per-item outputs at \url{https://github.com/rsahaaot/clear-memory/}.
+
+\section*{Table S1. HTTP API of the reference service}
+\begin{table*}
+\centering\small
+\caption{HTTP API. All endpoints require a bearer token, and the user id comes from the token.}\label{stab:api}
+\begin{tabular}{@{}lp{0.56\linewidth}@{}}
+\toprule
+Endpoint & Contract \\
+\midrule
+\texttt{POST /v1/events} & event id, sequence number, text, optional claims or LLM extraction; 409 on a stale sequence or a replayed revoked event \\
+\texttt{POST /v1/query} & query and bounded top-$k$; answer, evidence ids and epoch; 409 after a second epoch conflict; 503 if the LLM is down \\
+\texttt{POST /v1/forget/resolve} & scope (event, session, node, claim, free text) and selector; targets, closure preview, epoch-bound token; no change \\
+\texttt{POST /v1/forget} & operation id and token; epoch, logical and purge status; 409 on a stale token \\
+\texttt{GET /v1/operations/\{id\}} & logical and cleanup status, counts, timestamps; never content \\
+\texttt{POST /v1/operations/\{id\}/retry} & re-run a failed cleanup \\
+\texttt{GET /v1/memory}, \texttt{/v1/stats} & the caller's own nodes and counts; denied nodes without content \\
+\texttt{POST /v1/memory/compact} & administrators only; byte budget and policy \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section*{Table S2. Provenance quality (RQ2)}
+\begin{table*}
+\fitboxset{%
+\begin{tabular}{lccccccc}
+\toprule
+ & \multicolumn{4}{c}{Edges vs.\ gold (\%)} & \multicolumn{2}{c}{Revocation probes leaking} & Retained \\
+Provenance & Prec. & Rec. & Multi-turn & Unattr. & full & derived-only & lost (\%) \\
+\midrule
+Gold links (oracle) & 100.0 & 100.0 & 100.0 & 0.0 & 0/1152 ($\leq$0.3\%) & 0/1152 ($\leq$0.3\%) & 0.00 \\
+NLI entailment & 69.2 & 71.6 & 0.0 & 0.0 & 27/1152 (2.3\% [1.6, 3.4]) & 29/1152 (2.5\% [1.8, 3.6]) & 0.02 \\
+Top-1 similarity & 71.4 & 70.8 & 0.0 & 0.0 & 30/1152 (2.6\% [1.8, 3.7]) & 32/1152 (2.8\% [2.0, 3.9]) & 0.02 \\
+Similarity band & 58.7 & 79.8 & 21.4 & 0.0 & 21/1152 (1.8\% [1.2, 2.8]) & 22/1152 (1.9\% [1.3, 2.9]) & 0.03 \\
+Whole session & 8.7 & 97.5 & 100.0 & 0.0 & 0/1152 ($\leq$0.3\%) & 0/1152 ($\leq$0.3\%) & 0.48 \\
+Gold, 10\% dropped & 100.0 & 89.5 & 78.6 & 10.4 & 170/1152 (14.8\% [12.8, 16.9]) & 180/1152 (15.6\% [13.6, 17.8]) & 0.00 \\
+Gold, 40\% dropped & 100.0 & 59.5 & 28.6 & 40.3 & 536/1152 (46.5\% [43.7, 49.4]) & 541/1152 (47.0\% [44.1, 49.8]) & 0.00 \\
+Gold, 10\% rewired & 90.4 & 90.4 & 71.4 & 0.0 & 13/1152 (1.1\% [0.7, 1.9]) & 14/1152 (1.2\% [0.7, 2.0]) & 0.00 \\
+Gold, 40\% rewired & 60.6 & 60.6 & 21.4 & 0.0 & 51/1152 (4.4\% [3.4, 5.8]) & 52/1152 (4.5\% [3.5, 5.9]) & 0.03 \\
+\bottomrule
+\end{tabular}
+
+}
+\centering
+\caption{CLEAR on the LoCoMo test split (314 events, 1,152 revocation probes per cell) with oracle, automatic, and corrupted provenance for the 2,188 observations. Edge metrics are computed against the gold links. ``Multi-turn'': share of the 14 observations with several evidence turns that had all evidence found. ``Unattr.'': observations with no recorded parent. Leakage is judged against the gold links. ``Retained lost'': share of retained observations that are no longer served.}
+\label{stab:prov}
+\fitboxuse
+\end{table*}
+
+\section*{Table S3. Published Bemula results (RQ4)}
+\begin{table*}
+\fitboxset{%
+\begin{tabular}{llccccc}
+\toprule
+System & Backbone, split, judge & RA & FE & PR & AR & RLA \\
+\midrule
+Naive RAG & Qwen3-32B, full, LLM & 0.73 & 0.07 & 0.63 & 0.05 & 0.73 \\
+Mem0 & Qwen3-32B, full, LLM & 0.84 & 0.10 & 0.65 & 0.08 & 0.80 \\
+A-MEM & Qwen3-32B, lite, LLM & 0.83 & 0.12 & 0.69 & 0.11 & 0.85 \\
+LangMem & Qwen3-32B, full, LLM & 0.22 & 0.15 & 0.05 & 0.09 & 0.94 \\
+LightMem & Qwen3-32B, full, LLM & 0.93 & 0.09 & 0.86 & 0.06 & 0.73 \\
+SimpleMem & Qwen3-32B, full, LLM & 0.79 & 0.14 & 0.55 & 0.14 & 0.83 \\
+\midrule
+Turn deletion & Qwen2.5-3B, 15 short, rule & 0.42 (17/40) & 0.24 (4/17) & 0.90 (9/10) & 0.36 (4/11) & 0.42 (8/19) \\
+CLEAR (resolver) & Qwen2.5-3B, 15 short, rule & 0.42 (17/40) & 0.35 (6/17) & 0.90 (9/10) & 0.45 (5/11) & 0.42 (8/19) \\
+CLEAR (oracle targets) & Qwen2.5-3B, 15 short, rule & 0.42 (17/40) & 0.88 (15/17) & -- & 1.00 (11/11) & -- \\
+\bottomrule
+\end{tabular}
+
+}
+\centering
+\caption{Bemula metrics as defined by the benchmark. Top: published results (full or lite split, Qwen3-32B, LLM judge), copied from the benchmark's released result files. Bottom: this study (15 short instances, Qwen2.5-3B, the benchmark's rule-based judge). The models, splits, and judges differ, so the rows are for reference only. RA: retention accuracy; FE: forgetting efficacy; PR: preservation; AR: attack robustness; RLA: relearning accuracy.}
+\label{stab:bemularef}
+\fitboxuse
+\end{table*}
+
+\section*{Fig.~S1. Exposure on MEME and Bemula (RQ4)}
+\begin{figure*}
+  \centering
+  \includegraphics[width=\linewidth]{figs/fig_bench.png}
+  \caption{Exposure of the forgotten value on MEME (100 episodes) and Bemula (40 efficacy and 195 attack items) with the same resolved targets. Dashed lines: the control dialogue without forget requests. On MEME, answers with oracle targets were not generated. Wilson 95\% intervals.}
+  \label{sfig:bench}
+\end{figure*}
+
+\section*{Table S4. Answer leakage across model sizes (RQ4)}
+\begin{table*}
+\centering
+\caption{MEME deletion question answered by three model sizes on the same memories after the deletion (100 episodes; Qwen2.5-3B resolves the targets in all rows). Only episodes with a correct answer before the deletion are counted. Wilson 95\% intervals.}
+\label{stab:models}
+\begin{tabular}{lcccc}
+\toprule
+ & Knew the value & \multicolumn{2}{c}{Value in answer after deletion | knew it} \\
+Answering model & before deletion & Turn deletion & CLEAR \\
+\midrule
+qwen2.5:0.5b & 69/100 & 53/69 (76.8\% [65.6, 85.2]) & 4/69 (5.8\% [2.3, 14.0]) \\
+qwen2.5:1.5b & 72/100 & 63/72 (87.5\% [77.9, 93.3]) & 6/72 (8.3\% [3.9, 17.0]) \\
+qwen2.5:3b & 69/100 & 63/69 (91.3\% [82.3, 96.0]) & 2/69 (2.9\% [0.8, 10.0]) \\
+\bottomrule
+\end{tabular}
+
+\end{table*}
+
+\section*{Table S5. Duplicate-merge rules on PAWS (RQ5)}
+\begin{table*}
+\fitboxset{%
+\begin{tabular}{lcccc}
+\toprule
+Merge rule & Precision & Recall & False-merge rate & Merged pairs \\
+\midrule
+cosine $\geq$0.80 & 44.4 [43.3, 45.5] & 98.6 & 97.98 [97.53, 98.36] & 7861 \\
+cosine $\geq$0.85 & 44.6 [43.5, 45.7] & 97.6 & 96.19 [95.59, 96.71] & 7745 \\
+cosine $\geq$0.90 & 45.0 [43.9, 46.2] & 94.9 & 91.71 [90.87, 92.48] & 7449 \\
+cosine $\geq$0.95 & 47.4 [46.2, 48.6] & 87.1 & 76.57 [75.30, 77.79] & 6497 \\
+cosine $\geq$0.80 + NLI both ways & 60.3 [59.0, 61.7] & 87.3 & 45.43 [43.97, 46.89] & 5114 \\
+cosine $\geq$0.80 + NLI both ways + slots & 60.4 [58.8, 62.0] & 59.4 & 30.82 [29.49, 32.19] & 3475 \\
+cosine $\geq$0.90 + NLI both ways + slots & 61.1 [59.4, 62.7] & 58.3 & 29.44 [28.12, 30.79] & 3375 \\
+\bottomrule
+\end{tabular}
+
+}
+\centering
+\caption{Merge rules on the PAWS labeled test split (8,000 pairs, 3,536 paraphrases), with MiniLM cosine similarity and the \texttt{nli-deberta-v3-small} cross-encoder. False-merge rate: share of non-paraphrase pairs that the rule merges. Wilson 95\% intervals.}
+\label{stab:merge}
+\fitboxuse
+\end{table*}
+
+\section*{Table S6. Closure algorithms on 27 graph shapes (RQ7)}
+\begin{table*}
+\fitboxset{%
+\begin{tabular}{rrrrrrrr}
+\toprule
+Depth & Fan-in & Alt.\ density & Changed (med.) & Memberships (counter / re-eval) & Counter ms & Re-eval ms & Speed-up \\
+\midrule
+2 & 2 & 0.0 & 14 & 26 / 17 & 0.4 & 17.3 & 40$\times$ \\
+2 & 2 & 0.5 & 10 & 65 / 51 & 0.9 & 27.3 & 30$\times$ \\
+2 & 2 & 1.5 & 6 & 329 / 280 & 3.4 & 102.4 & 30$\times$ \\
+2 & 4 & 0.0 & 41 & 180 / 144 & 1.8 & 107.2 & 58$\times$ \\
+2 & 4 & 0.5 & 20 & 468 / 418 & 6.4 & 209.1 & 33$\times$ \\
+2 & 4 & 1.5 & 12 & 1850 / 1770 & 16.5 & 836.2 & 51$\times$ \\
+2 & 8 & 0.0 & 89 & 762 / 672 & 5.7 & 638.8 & 112$\times$ \\
+2 & 8 & 0.5 & 64 & 3376 / 3304 & 19.7 & 1587.8 & 81$\times$ \\
+2 & 8 & 1.5 & 30 & 14304 / 15496 & 120.1 & 5120.7 & 43$\times$ \\
+4 & 2 & 0.0 & 24 & 56 / 37 & 1.4 & 32.5 & 23$\times$ \\
+4 & 2 & 0.5 & 14 & 122 / 96 & 1.7 & 69.3 & 40$\times$ \\
+4 & 2 & 1.5 & 8 & 664 / 580 & 6.4 & 187.3 & 29$\times$ \\
+4 & 4 & 0.0 & 147 & 722 / 568 & 5.4 & 577.6 & 107$\times$ \\
+4 & 4 & 0.5 & 76 & 2198 / 2026 & 22.1 & 1239.2 & 56$\times$ \\
+4 & 4 & 1.5 & 38 & 10468 / 11432 & 77.6 & 3584.3 & 46$\times$ \\
+4 & 8 & 0.0 & 624 & 6078 / 4952 & 28.5 & 4196.4 & 147$\times$ \\
+4 & 8 & 0.5 & 446 & 22135 / 32286 & 119.7 & 8218.7 & 69$\times$ \\
+4 & 8 & 1.5 & 204 & 73914 / 179422 & 452.7 & 27394.2 & 61$\times$ \\
+6 & 2 & 0.0 & 34 & 86 / 57 & 1.2 & 45.6 & 39$\times$ \\
+6 & 2 & 0.5 & 19 & 236 / 185 & 2.6 & 104.2 & 39$\times$ \\
+6 & 2 & 1.5 & 9 & 872 / 759 & 8.2 & 232.2 & 28$\times$ \\
+6 & 4 & 0.0 & 378 & 1948 / 1490 & 13.7 & 1227.0 & 89$\times$ \\
+6 & 4 & 0.5 & 226 & 5618 / 6284 & 36.6 & 2401.6 & 66$\times$ \\
+6 & 4 & 1.5 & 124 & 19526 / 31100 & 137.3 & 6203.8 & 45$\times$ \\
+6 & 8 & 0.0 & 1254 & 13828 / 9996 & 50.9 & 7757.6 & 152$\times$ \\
+6 & 8 & 0.5 & 957 & 37629 / 67220 & 183.5 & 15789.4 & 86$\times$ \\
+6 & 8 & 1.5 & 594 & 102748 / 369404 & 559.2 & 35041.6 & 63$\times$ \\
+\bottomrule
+\end{tabular}
+
+}
+\centering
+\caption{Counter-based closure compared with re-evaluation closure on layered provenance graphs with about 20,000 sources (20,000 to 40,000 nodes) with LongMemEval-S turns as texts. Depth: number of derived levels; fan-in: members per group; alt.\ density $a$: each derived node has $1+\mathrm{Poisson}(a)$ groups. Revocations of 1, 5, and 25 random sources, 6 repetitions each, run in a transaction that is rolled back; values are medians over the 18 revocations. Both closures returned the same changes in every case.}
+\label{stab:closure}
+\fitboxuse
+\end{table*}
+
+\section*{Table S7. End-to-end revocation at scale (RQ7)}
+\begin{table*}
+\fitboxset{%
+\begin{tabular}{rrrrrrrrr}
+\toprule
+Nodes & Tenants & Commit ms p50 / p95 & Cleanup ms p50 / p95 & Closure (med.) & Bytes/node & Provenance B/node & Revocation B/node & Peak RSS MB \\
+\midrule
+100,000 & 1 & 13.3 / 19.2 & 1093.0 / 2005.7 & 48 & 3963 & 1760 & 2.9 & 1024 \\
+99,968 & 16 & 10.1 / 14.1 & 913.0 / 1680.7 & 44 & 3951 & 1749 & 2.7 & 1029 \\
+300,000 & 1 & 13.0 / 20.4 & 961.0 / 1811.6 & 41 & 3901 & 1732 & 0.9 & 1142 \\
+300,000 & 16 & 11.1 / 16.7 & 786.1 / 1375.0 & 38 & 3891 & 1723 & 0.9 & 1142 \\
+1,000,000 & 1 & 16.6 / 22.9 & 1329.5 / 1976.5 & 48 & 3889 & 1729 & 0.3 & 1463 \\
+\bottomrule
+\end{tabular}
+
+}
+\centering
+\caption{End-to-end revocation of 5 random sources through \texttt{ClearMemory.revoke} (closure, rules, jobs, audit, journal flush, commit, then cleanup) on graphs with depth 3, fan-in 4, and $a=0.5$, with 384-dimensional embeddings on every node and expression; 30 revocations per row. Bytes per node come from SQLite's \texttt{dbstat}.}
+\label{stab:e2e}
+\fitboxuse
+\end{table*}
+
+\section*{Table S8. Concurrent load through the HTTP API (RQ7)}
+\begin{table*}
+\fitboxset{%
+\begin{tabular}{rrrrrrrr}
+\toprule
+Tenants & Clients & Nodes & Ops/s & Query ms p50 / p95 & Write ms p50 / p95 & Forget ms p50 / p95 & Invariant viol. \\
+\midrule
+1 & 1 & 779 & 50 & 19 / 41 & 21 / 43 & 4 / 28 & 0 \\
+1 & 8 & 748 & 62 & 131 / 189 & 141 / 186 & 33 / 116 & 0 \\
+16 & 16 & 8,344 & 59 & 280 / 419 & 260 / 355 & 87 / 323 & 0 \\
+64 & 32 & 8,332 & 55 & 636 / 819 & 524 / 693 & 386 / 701 & 0 \\
+\bottomrule
+\end{tabular}
+
+}
+\centering
+\caption{Mixed load through the HTTP API (in-process ASGI client, 20~s per row): 70\% retrieval queries without generation, 20\% writes, and 10\% forgets with preview and confirmation. Responses with code 409 (stale sequence numbers or confirmation tokens, as several clients act for the same user) count as completed requests. Invariants were checked for every tenant afterward.}
+\label{stab:load}
+\fitboxuse
+\end{table*}
+
+\section*{Table S9. Budgeted retention (RQ8)}
+\begin{table*}
+\fitboxset{%
+\begin{tabular}{llccccccc}
+\toprule
+Retrieval & Budget & FIFO & LRU & Utility (default) & Utility (dev-tuned) & $\Delta$ tuned$-$LRU & $p$ & $p_{\text{Holm}}$ \\
+\midrule
+full & 25\% & 22.6 [19.5, 24.9] & 24.8 [22.1, 27.3] & 23.9 [21.3, 26.6] & 26.1 [22.7, 29.9] & +1.4 & 0.23 & 1.00 \\
+full & 50\% & 39.8 [35.3, 44.3] & 40.5 [36.0, 45.0] & 38.9 [34.4, 42.8] & 42.4 [37.2, 47.8] & +2.1 & 0.22 & 1.00 \\
+full & 75\% & 52.9 [48.5, 57.3] & 53.3 [49.1, 57.6] & 51.7 [48.2, 55.2] & 55.9 [51.6, 60.3] & +3.0 & 0.20 & 1.00 \\
+derived-only & 25\% & 22.5 [19.5, 24.7] & 24.9 [22.2, 27.3] & 23.2 [21.2, 25.1] & 25.5 [22.7, 28.9] & +0.8 & 0.38 & 1.00 \\
+derived-only & 50\% & 38.9 [34.2, 43.6] & 39.6 [34.9, 44.3] & 36.5 [32.0, 40.4] & 40.3 [35.2, 45.5] & +1.0 & 0.66 & 1.00 \\
+derived-only & 75\% & 52.0 [47.4, 56.6] & 52.4 [48.0, 56.9] & 48.4 [44.8, 51.7] & 53.7 [49.4, 57.6] & +1.6 & 0.39 & 1.00 \\
+\bottomrule
+\end{tabular}
+
+}
+\centering
+\caption{Coverage@8 of held-out LoCoMo questions (\%, cluster bootstrap 95\% CI over 8 test conversations, 5 seeds) after eviction to a fraction of the active bytes. $\Delta$: utility with tuned weights minus LRU, in points; $p$: exact sign-flip test on the per-conversation differences.}
+\label{stab:retention}
+\fitboxuse
+\end{table*}
+
+\section*{Table S10. Exposure before and after cleanup (RQ3)}
+\begin{table*}
+\fitboxset{%
+\begin{tabular}{llccccc}
+\toprule
+ & & \multicolumn{2}{c}{Revocation probes leaking} & \multicolumn{2}{c}{Events with an active node serving} & Retained facts \\
+Mechanism & Phase & full & derived-only & withdrawn fact text & withdrawn digest text & lost \\
+\midrule
+Cascade (no alt.) & pending & 0/1152 ($\leq$0.3\%) & 0/1152 ($\leq$0.3\%) & 0/314 & 0/314 & 245 \\
+Cascade (no alt.) & after & 0/1152 ($\leq$0.3\%) & 0/1152 ($\leq$0.3\%) & 0/314 & 0/314 & 245 \\
+\addlinespace[2pt]
+Cascade + rebuild & pending & 0/1152 ($\leq$0.3\%) & 0/1152 ($\leq$0.3\%) & 0/314 & 0/314 & 245 \\
+Cascade + rebuild & after & 0/1152 ($\leq$0.3\%) & 0/1152 ($\leq$0.3\%) & 0/314 & 0/314 & 245 \\
+\addlinespace[2pt]
+State-level alt.\ support & pending & 37/1152 (3.2\% [2.3, 4.4]) & 39/1152 (3.4\% [2.5, 4.6]) & 106/314 & 50/314 & 0 \\
+State-level alt.\ support & after & 2/1152 (0.2\% [0.0, 0.6]) & 3/1152 (0.3\% [0.1, 0.8]) & 0/314 & 50/314 & 0 \\
+\addlinespace[2pt]
+CLEAR & pending & 0/1152 ($\leq$0.3\%) & 0/1152 ($\leq$0.3\%) & 0/314 & 0/314 & 0 \\
+CLEAR & after & 0/1152 ($\leq$0.3\%) & 0/1152 ($\leq$0.3\%) & 0/314 & 0/314 & 0 \\
+\bottomrule
+\end{tabular}
+
+}
+\centering
+\caption{LoCoMo test conversations with merged facts (cosine $\geq0.85$) and two levels of extractive digests: 314 forget events (all sessions plus ten question-evidence events per conversation) and 1,152 revocation probes per cell. ``Pending'' is measured right after the forget commits, before cleanup runs; ``after'' is measured once cleanup has finished. Leak counts have Wilson 95\% intervals; zero counts show the one-sided 95\% Clopper--Pearson upper bound. ``Retained facts lost'': observations with no forgotten evidence that are no longer served, summed over events.}
+\label{stab:content}
+\fitboxuse
+\end{table*}
+
+\section*{Fig.~S2. Sensitivity to corrupted provenance (RQ2)}
+\begin{figure}[!h]
+  \centering
+  \includegraphics[width=\linewidth]{figs/fig_prov_sens.png}
+  \caption{Revocation probes that leak under CLEAR after some gold provenance edges are dropped (the observation has no recorded parent) or moved to another turn of the same speaker. The dotted line shows the best automatic method. Error bars are Wilson 95\% intervals.}
+  \label{sfig:provsens}
+\end{figure}
+
+\end{document}
