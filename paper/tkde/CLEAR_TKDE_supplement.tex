@@ -61,7 +61,7 @@ Gold, 40\% rewired & 60.6 & 60.6 & 21.4 & 0.0 & 51/1152 (4.4\% [3.4, 5.8]) & 52/
 
 }
 \centering
-\caption{CLEAR on the LoCoMo test split (314 events, 1,152 revocation probes per cell) with oracle, automatic, and corrupted provenance for the 2,188 observations. Edge metrics are computed against the gold links. ``Multi-turn'': share of the 14 observations with several evidence turns that had all evidence found. ``Unattr.'': observations with no recorded parent. Leakage is judged against the gold links. ``Retained lost'': share of retained observations that are no longer served.}
+\caption{CLEAR on the LoCoMo test split (314 events, 1,152 revocation probes per cell) with oracle, automatic, and corrupted provenance for the 2,188 observations. Edge metrics are computed against the gold links. ``Multi-turn'': share of the 14 observations with several evidence turns that have all evidence found. ``Unattr.'': observations with no recorded parent. Leakage is judged against the gold links. ``Retained lost'': share of retained observations that are no longer served.}
 \label{stab:prov}
 \fitboxuse
 \end{table*}
@@ -97,7 +97,7 @@ CLEAR (oracle targets) & Qwen2.5-3B, 15 short, rule & 0.42 (17/40) & 0.88 (15/17
 \begin{figure*}
   \centering
   \includegraphics[width=\linewidth]{figs/fig_bench.png}
-  \caption{Exposure of the forgotten value on MEME (100 episodes) and Bemula (40 efficacy and 195 attack items) with the same resolved targets. Dashed lines: the control dialogue without forget requests. On MEME, answers with oracle targets were not generated. Wilson 95\% intervals.}
+  \caption{Exposure of the forgotten value on MEME (100 episodes) and Bemula (40 efficacy and 195 attack items) with the same resolved targets. Dashed lines: the control dialogue without forget requests. On MEME, answers with oracle targets are not generated. Wilson 95\% intervals.}
   \label{sfig:bench}
 \end{figure*}
 
@@ -182,7 +182,7 @@ Depth & Fan-in & Alt.\ density & Changed (med.) & Memberships (counter / re-eval
 
 }
 \centering
-\caption{Counter-based closure compared with re-evaluation closure on layered provenance graphs with about 20,000 sources (20,000 to 40,000 nodes) with LongMemEval-S turns as texts. Depth: number of derived levels; fan-in: members per group; alt.\ density $a$: each derived node has $1+\mathrm{Poisson}(a)$ groups. Revocations of 1, 5, and 25 random sources, 6 repetitions each, run in a transaction that is rolled back; values are medians over the 18 revocations. Both closures returned the same changes in every case.}
+\caption{Counter-based closure compared with re-evaluation closure on layered provenance graphs with about 20,000 sources (20,000 to 40,000 nodes) with LongMemEval-S turns as texts. Depth: number of derived levels; fan-in: members per group; alt.\ density $a$: each derived node has $1+\mathrm{Poisson}(a)$ groups. Revocations of 1, 5, and 25 random sources, 6 repetitions each, run in a transaction that is rolled back; values are medians over the 18 revocations. Both closures return the same changes in every case.}
 \label{stab:closure}
 \fitboxuse
 \end{table*}
@@ -225,7 +225,7 @@ Tenants & Clients & Nodes & Ops/s & Query ms p50 / p95 & Write ms p50 / p95 & Fo
 
 }
 \centering
-\caption{Mixed load through the HTTP API (in-process ASGI client, 20~s per row): 70\% retrieval queries without generation, 20\% writes, and 10\% forgets with preview and confirmation. Responses with code 409 (stale sequence numbers or confirmation tokens, as several clients act for the same user) count as completed requests. Invariants were checked for every tenant afterward.}
+\caption{Mixed load through the HTTP API (in-process ASGI client, 20~s per row): 70\% retrieval queries without generation, 20\% writes, and 10\% forgets with preview and confirmation. Responses with code 409 (stale sequence numbers or confirmation tokens, as several clients act for the same user) count as completed requests. Invariants are checked for every tenant afterward.}
 \label{stab:load}
 \fitboxuse
 \end{table*}
